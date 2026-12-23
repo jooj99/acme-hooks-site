@@ -1,5 +1,7 @@
 # Wako Labs site
 
+> **This is a demo site.** Wako Labs is a fictional company, and its products, prices and data are made up. The sandbox API works, but it only returns sample numbers.
+
 Marketing site and web app for Wako Labs, a demand forecasting API for fresh food. Built with Next.js (App Router), TypeScript, Tailwind CSS and MDX.
 
 ## Setup
