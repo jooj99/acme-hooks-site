@@ -1,6 +1,7 @@
 import { CardGrid } from "@/components/card-grid";
 import { CTA } from "@/components/cta";
-import { Section } from "@/components/section";
+import { PastryIcon } from "@/components/pastry-icon";
+import { PageHeader, Section } from "@/components/section";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -12,36 +13,37 @@ export const metadata = pageMetadata({
 
 const principles = [
   {
-    title: "Always give a timestamp",
-    body: "An answer you cannot check is a rumor. Everything we return points to a moment you can play.",
+    title: "The baker decides",
+    body: "We suggest a number. You can change it, and we will not ask you to explain yourself.",
   },
   {
-    title: "Say when it is unclear",
-    body: "Some recordings are bad and some sounds are faint. We would rather report a maybe than round it up.",
+    title: "Show the math",
+    body: "A forecast nobody understands gets ignored by Thursday. Every number comes with its reasons.",
   },
   {
-    title: "Fit the agent you have",
-    body: "You already have a place to ask questions. We add hearing to it, and stay out of the way.",
+    title: "Make it work at 4 am",
+    body: "If it needs a login, a laptop or clean hands, it does not belong in the early shift.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <Section as="h1" title="Most of the world makes a sound">
+      <PageHeader
+        title="We hate throwing out good bread"
+        art={<PastryIcon pastry="baguette" className="size-96" />}
+      />
+
+      <Section title="Big chains have forecasting teams. Your bakery has a clipboard.">
         <div className="max-w-prose space-y-5 text-lead">
           <p>
-            Agents got good at reading, and then at looking. Listening mostly stopped at
-            transcription, which helps if your audio is a person speaking clearly and not much
-            otherwise.
+            Every evening, someone in a small bakery decides how much to make tomorrow. They do it
+            tired, from memory, and usually well. But rain, holidays and a street closed for a
+            market are a lot to keep in one head.
           </p>
           <p>
-            Pumps, phone calls and forests all produce hours of recordings that nobody has time to
-            play. The answer is usually in there, somewhere around hour thirty.
-          </p>
-          <p>
-            {site.name} is a small team building the missing part: storage, search, training and
-            compute for sound, in a form an agent can use by itself.
+            Large chains solved this years ago, with software that is priced for large chains.{" "}
+            {site.name} is a small team building the same thing for shops with one oven and a line out the door.
           </p>
         </div>
       </Section>

@@ -25,9 +25,9 @@ export function validateDemoRequest(form: FormData): DemoErrors {
 
   if (!read("name")) errors.name = "Enter your name.";
   if (!emailPattern.test(read("email"))) {
-    errors.email = "Enter an email address, such as you@company.com.";
+    errors.email = "Enter an email address, such as you@yourshop.com.";
   }
-  if (!read("company")) errors.company = "Enter your company name.";
+  if (!read("company")) errors.company = "Enter your shop’s name.";
 
   for (const field of demoFields) {
     if (read(field).length > maxLength[field]) {

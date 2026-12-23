@@ -3,7 +3,8 @@ export type Plan = {
   name: string;
   /** US dollars per month. */
   price: number;
-  hoursPerMonth: number;
+  /** Most shops the plan covers. */
+  shops: number;
   description: string;
   features: string[];
   featured?: boolean;
@@ -12,57 +13,54 @@ export type Plan = {
 /** Single source of truth for plan names, prices and limits. */
 export const plans: Plan[] = [
   {
-    id: "free",
-    name: "Free",
+    id: "corner",
+    name: "Corner",
     price: 0,
-    hoursPerMonth: 10,
-    description: "Enough to find out whether your recordings have anything to say.",
-    features: ["1 project", "Questions and search", "1 detector", "Uploads up to 1 hour each"],
+    shops: 1,
+    description: "Try it on the products you argue about most.",
+    features: ["5 products", "A daily bake sheet", "Weather and holidays"],
   },
   {
-    id: "studio",
-    name: "Studio",
-    price: 39,
-    hoursPerMonth: 200,
-    description: "For one team with a folder of audio and a sound to look for.",
+    id: "shop",
+    name: "Shop",
+    price: 49,
+    shops: 1,
+    description: "The whole counter, planned every evening.",
     features: [
-      "10 projects",
-      "20 detectors",
-      "Pipelines on new files",
-      "Read from your own storage",
+      "Every product you sell",
+      "Second-bake alerts by text",
+      "Local events",
+      "Ingredient totals for the week",
     ],
     featured: true,
   },
   {
-    id: "fleet",
-    name: "Fleet",
-    price: 249,
-    hoursPerMonth: 2_000,
-    description: "For many microphones that never switch off.",
+    id: "group",
+    name: "Group",
+    price: 179,
+    shops: 6,
+    description: "One kitchen baking for several counters.",
     features: [
-      "Unlimited projects",
-      "Unlimited detectors",
-      "Live streams",
-      "Results sent to your own systems",
+      "Everything in Shop",
+      "A packing list per shop",
+      "Moves between shops",
+      "Separate logins for staff",
     ],
   },
 ];
 
 export const pricingFaq = [
   {
-    question: "What counts as an hour?",
-    answer:
-      "An hour of audio we listen to for the first time. Asking more questions about the same recording does not use more hours.",
+    title: "Do I need a new register?",
+    body: "No. We read daily sales from the one you have. If it can export a spreadsheet, that is enough.",
   },
   {
-    question: "Does training cost extra?",
-    answer:
-      "No. Training a detector is included in every plan, and so is training it again when the first version is wrong.",
+    title: "How much history do you need?",
+    body: "About eight weeks to start. Two years is better, because then we have seen your holidays.",
   },
   {
-    question: "What does my agent cost?",
-    answer:
-      "Whatever its maker charges you. We bill for listening, and your agent’s provider bills for the agent.",
+    title: "What if the plan is wrong?",
+    body: "Change it. You know things we do not, and the next plan learns from what you baked and what was left.",
   },
 ];
 
@@ -70,6 +68,6 @@ export function formatPrice(price: number): string {
   return `$${price.toLocaleString("en-US")}`;
 }
 
-export function formatHours(hours: number): string {
-  return hours.toLocaleString("en-US");
+export function formatShops(shops: number): string {
+  return shops === 1 ? "1 shop" : `Up to ${shops} shops`;
 }

@@ -1,35 +1,35 @@
 "use server";
 
 import {
-  type DetectorSettings,
-  type DetectorSettingsErrors,
-  saveDetectorSettings,
-  validateDetectorSettings,
-} from "@/lib/detector-settings";
+  type PlanSettings,
+  type PlanSettingsErrors,
+  savePlanSettings,
+  validatePlanSettings,
+} from "@/lib/plan-settings";
 import { requireSession } from "@/lib/session";
 
-export type DetectorSettingsState = {
-  values: DetectorSettings;
-  errors: DetectorSettingsErrors;
+export type PlanSettingsState = {
+  values: PlanSettings;
+  errors: PlanSettingsErrors;
   saved: boolean;
 };
 
-export async function updateDetectorSettings(
-  _previous: DetectorSettingsState,
+export async function updatePlanSettings(
+  _previous: PlanSettingsState,
   form: FormData,
-): Promise<DetectorSettingsState> {
+): Promise<PlanSettingsState> {
   await requireSession();
 
   const values = {
     channel: String(form.get("channel") ?? ""),
-    threshold: String(form.get("threshold") ?? "").trim(),
+    extra: String(form.get("extra") ?? "").trim(),
   };
-  const errors = validateDetectorSettings(values);
+  const errors = validatePlanSettings(values);
 
   if (Object.keys(errors).length > 0) {
     return { values, errors, saved: false };
   }
 
-  await saveDetectorSettings(values);
+  await savePlanSettings(values);
   return { values, errors: {}, saved: true };
 }

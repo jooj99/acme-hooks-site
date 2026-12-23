@@ -1,83 +1,96 @@
 import type { Metadata } from "next";
-import { AgentSession } from "@/components/agent-session";
-import { Capabilities } from "@/components/capabilities";
-import { CardGrid } from "@/components/card-grid";
-import { ConnectBox } from "@/components/connect-box";
+import { BakePlanner } from "@/components/bake-planner";
+import { Button } from "@/components/button";
+import { DayTimeline } from "@/components/day-timeline";
 import { DemoForm } from "@/components/demo-form";
 import { Frame } from "@/components/frame";
-import { ListeningDemo } from "@/components/listening-demo";
+import { GuessComparison } from "@/components/guess-comparison";
+import { PastryIcon } from "@/components/pastry-icon";
+import { PlanBreakdown } from "@/components/plan-breakdown";
+import { Scallop } from "@/components/scallop";
 import { Section } from "@/components/section";
 import { UseCaseList } from "@/components/use-case-list";
-import { formatHours, plans } from "@/content/pricing";
-import { site } from "@/content/site";
-import { getConnectUrl } from "@/lib/connect-url";
+import { demoHref, loginHref, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: site.name, description: site.description, path: "/" }),
-  title: { absolute: `${site.name}: audio infrastructure for AI agents` },
+  title: { absolute: `${site.name}: bake planning for independent bakeries` },
 };
 
-const ownership = [
-  {
-    title: "We read files where they are",
-    body: "Connect your own storage and the recordings stay in it. We listen there and keep only the results.",
-  },
-  {
-    title: "You own the detectors",
-    body: "Anything you train is yours, along with the examples it learned from. Export it whenever you like.",
-  },
-  {
-    title: `The first ${formatHours(plans[0].hoursPerMonth)} hours are free`,
-    body: "Every month, with no card. That is enough to know whether this is useful to you.",
-  },
-];
-
 export default function HomePage() {
-  const connectUrl = getConnectUrl();
-
   return (
     <>
-      <section>
-        <Frame className="pt-section pb-16">
-          <h1 className="text-display font-light text-balance">{site.headline}</h1>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-16">
-            <p className="max-w-prose text-lead text-muted">
-              {site.name} is audio infrastructure for AI agents. The agent you already use can
-              search recordings, learn a new sound, and listen to every file that comes in.
-            </p>
-            <ConnectBox url={connectUrl} />
+      <section className="bg-pink">
+        <Frame className="pt-10 pb-12 md:pt-14">
+          <div className="flex items-center justify-between gap-8">
+            <div>
+              <h1 className="max-w-[13ch] font-display text-display text-balance text-cobalt">
+                {site.headline}
+              </h1>
+              <p className="mt-8 max-w-prose text-lead">
+                {site.name} tells independent bakeries how much of everything to bake tomorrow. It
+                looks at past sales, the weather and what is happening on your street.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href={demoHref}>Request a demo</Button>
+                <Button href={loginHref} variant="secondary">
+                  Look around a demo shop
+                </Button>
+              </div>
+            </div>
+            <PastryIcon
+              pastry="croissant"
+              className="hidden w-2/5 max-w-120 shrink-0 rotate-12 lg:block"
+            />
+          </div>
+          <div className="mt-14">
+            <BakePlanner />
           </div>
         </Frame>
-        <ListeningDemo />
       </section>
+      <Scallop className="fill-pink" />
 
-      <Section lead="What you get" title="Answers, detectors and pipelines from your audio">
-        <Capabilities />
+      <Section
+        title="Every bake is a guess, and both ways of being wrong cost you"
+        intro="Bake too few and you turn people away. Bake too many and you pay for the trash."
+      >
+        <GuessComparison />
       </Section>
 
-      <Section lead="Set up once" title="Paste one line, then ask for what you need">
-        <AgentSession connectUrl={connectUrl} />
+      <Section
+        tone="butter"
+        title="Every number shows its math"
+        intro="You can see what went into the plan, and change any part you disagree with."
+      >
+        <PlanBreakdown />
       </Section>
 
-      <Section title="Put your recordings to work">
+      <Section tone="cobalt" title="It fits around the day you already have">
+        <DayTimeline />
+      </Section>
+
+      <Section title="Made for small counters">
         <UseCaseList headingLevel="h3" />
       </Section>
 
-      <Section title="Your recordings stay yours">
-        <CardGrid items={ownership} />
-      </Section>
-
-      <section id="demo" className="scroll-mt-16 bg-signal text-paper">
+      <section id="demo" className="scroll-mt-16 bg-pink">
         <Frame className="grid gap-stack py-section lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="text-title font-light text-balance">Bring us a recording</h2>
+            <h2 className="font-display text-title text-balance text-cobalt">
+              See tomorrow’s bake for your shop
+            </h2>
             <p className="mt-5 max-w-prose text-lead">
-              Tell us what you need to hear in it. In a twenty-minute demo, an engineer will show
-              you what a detector for it would take.
+              Bring a few weeks of sales. We will go through a plan together in twenty minutes, at a
+              time that is not four in the morning.
             </p>
+            <div className="mt-10 hidden gap-4 lg:flex">
+              <PastryIcon pastry="cookie" className="size-32" />
+              <PastryIcon pastry="baguette" className="size-32" />
+              <PastryIcon pastry="roll" className="size-32" />
+            </div>
           </div>
-          <div className="self-start bg-paper p-6 text-ink sm:p-8">
+          <div className="self-start rounded-card bg-paper p-6 sm:p-9">
             <DemoForm />
           </div>
         </Frame>

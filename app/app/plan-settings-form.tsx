@@ -1,17 +1,17 @@
 "use client";
 
 import { useActionState } from "react";
-import { updateDetectorSettings } from "@/app/app/actions";
+import { updatePlanSettings } from "@/app/app/actions";
 import { Button } from "@/components/button";
 import { controlProps, Field } from "@/components/field";
 
-type DetectorSettingsFormProps = {
-  settings: { channel: string; threshold: string };
+type PlanSettingsFormProps = {
+  settings: { channel: string; extra: string };
   channels: readonly { value: string; label: string }[];
 };
 
-export function DetectorSettingsForm({ settings, channels }: DetectorSettingsFormProps) {
-  const [state, formAction, pending] = useActionState(updateDetectorSettings, {
+export function PlanSettingsForm({ settings, channels }: PlanSettingsFormProps) {
+  const [state, formAction, pending] = useActionState(updatePlanSettings, {
     values: settings,
     errors: {},
     saved: false,
@@ -20,11 +20,11 @@ export function DetectorSettingsForm({ settings, channels }: DetectorSettingsFor
 
   return (
     <form action={formAction} noValidate className="grid gap-6">
-      <Field id="result-channel" label="Send results to" error={errors.channel}>
+      <Field id="plan-channel" label="Send the bake sheet to" error={errors.channel}>
         {/* React resets the form after an action. The key keeps the submitted option selected. */}
         <select
           key={values.channel}
-          {...controlProps("result-channel", errors.channel)}
+          {...controlProps("plan-channel", errors.channel)}
           name="channel"
           defaultValue={values.channel}
         >
@@ -35,22 +35,22 @@ export function DetectorSettingsForm({ settings, channels }: DetectorSettingsFor
           ))}
         </select>
       </Field>
-      <Field id="detector-threshold" label="Report sounds above (% confidence)" error={errors.threshold}>
+      <Field id="plan-extra" label="Extra on top of the forecast (%)" error={errors.extra}>
         <input
-          {...controlProps("detector-threshold", errors.threshold)}
-          name="threshold"
+          {...controlProps("plan-extra", errors.extra)}
+          name="extra"
           type="number"
-          min={50}
-          max={99}
+          min={0}
+          max={30}
           required
-          defaultValue={values.threshold}
+          defaultValue={values.extra}
         />
       </Field>
       <div>
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </Button>
-        <p role="status" className="mt-4 text-small text-signal empty:hidden">
+        <p role="status" className="mt-4 text-small font-semibold text-cobalt empty:hidden">
           {state.saved && !pending ? "Settings saved." : null}
         </p>
       </div>

@@ -2,13 +2,13 @@ type CardGridProps = {
   items: { title: string; body: string }[];
 };
 
-/** Three columns of short text, each under a rule. */
+/** Three short pieces of text on soft pink cards. */
 export function CardGrid({ items }: CardGridProps) {
   return (
-    <ul className="grid gap-8 md:grid-cols-3">
+    <ul className="grid gap-4 md:grid-cols-3">
       {items.map((item) => (
-        <li key={item.title} className="border-t border-ink pt-5">
-          <h3 className="text-heading font-light">{item.title}</h3>
+        <li key={item.title} className="rounded-card bg-pink-soft p-7">
+          <h3 className="text-heading font-semibold">{item.title}</h3>
           <p className="mt-3 text-muted">{item.body}</p>
         </li>
       ))}

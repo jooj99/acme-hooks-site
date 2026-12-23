@@ -1,82 +1,60 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. This is the only place colors, fonts, type sizes and layout
- * spacing are defined. Tailwind's default colors, type sizes, radii and shadows
- * are cleared, so only the names below produce utilities (bg-paper, text-muted,
- * py-section, ...).
+ * Design tokens. This is the only place colors, fonts, type sizes, radii and
+ * layout spacing are defined. Tailwind's defaults for these are cleared, so only
+ * the names below produce utilities (bg-pink, text-muted, py-section, ...).
  */
 @theme {
   --color-*: initial;
-  --color-paper: #f7f7f4;
-  --color-panel: #ebebe6;
-  --color-ink: #151412;
-  --color-muted: #5d5c57;
-  --color-line: #d5d4cd;
-  /* Detections, links, errors and the closing call to action. */
-  --color-signal: #c7300f;
-  --color-signal-strong: #9f240a;
-  --color-signal-tint: #fbe3da;
-  /* Borders and secondary text on an ink background. */
-  --color-inverse-line: #45423d;
-  --color-inverse-muted: #b5b1a8;
+  --color-paper: #ffffff;
+  --color-pink: #ffc2d6;
+  --color-pink-soft: #ffeaf1;
+  --color-butter: #ffdb5c;
+  --color-cobalt: #2433c4;
+  --color-cobalt-deep: #171f86;
+  --color-cobalt-soft: #cdd2ff;
+  --color-ink: #1c1a45;
+  --color-muted: #55537a;
+  --color-line: #e2deee;
+  --color-error: #b0123c;
+  /* Pastry illustrations only. */
+  --color-crust-light: #f6bd66;
+  --color-crust: #dd8a34;
+  --color-crust-dark: #8c4715;
 
   --font-*: initial;
-  --font-sans: var(--font-host-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-display: var(--font-bagel-fat-one), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-*: initial;
-  --text-label: 0.75rem;
-  --text-label--line-height: 1.5;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.55;
-  --text-body: 1rem;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
   --text-body--line-height: 1.6;
   --text-lead: 1.25rem;
-  --text-lead--line-height: 1.45;
+  --text-lead--line-height: 1.5;
   --text-heading: 1.5rem;
-  --text-heading--line-height: 1.25;
-  --text-heading--letter-spacing: -0.01em;
-  --text-title: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.03em;
-  --text-display: clamp(3rem, 1.4rem + 6.8vw, 7rem);
-  --text-display--line-height: 0.96;
-  --text-display--letter-spacing: -0.045em;
+  --text-heading--line-height: 1.2;
+  --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.05;
+  --text-display: clamp(3rem, 1.6rem + 5.6vw, 6.25rem);
+  --text-display--line-height: 0.95;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
-  --spacing-section: clamp(4rem, 9vw, 7.5rem);
+  --spacing-section: clamp(4rem, 8vw, 7rem);
   --spacing-stack: 2.5rem;
 
-  --container-page: 84rem;
-  --container-prose: 42rem;
+  --container-page: 80rem;
+  --container-prose: 40rem;
 
   --radius-*: initial;
+  --radius-control: 0.75rem;
+  --radius-card: 1.75rem;
+  --radius-full: 999rem;
+
   --shadow-*: initial;
-
-  /* Matches the 12-second recording in components/listening-demo.tsx. */
-  --animate-playhead: playhead 12s linear forwards;
-
-  @keyframes playhead {
-    from {
-      left: 0;
-    }
-    to {
-      left: 100%;
-    }
-  }
-}
-
-/*
- * Spectrogram scale, quiet to loud. `static` keeps every step in the CSS, because
- * components/spectrogram.tsx reads them from JavaScript.
- */
-@theme static {
-  --color-heat-0: #151412;
-  --color-heat-1: #5a1508;
-  --color-heat-2: #c7300f;
-  --color-heat-3: #ff8a3c;
-  --color-heat-4: #ffe7a3;
 }
 
 @layer base {
@@ -89,20 +67,19 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-signal;
+    @apply outline-3 outline-offset-2 outline-cobalt;
   }
 
-  .bg-ink :focus-visible,
-  .bg-signal :focus-visible {
-    @apply outline-paper;
+  .bg-cobalt :focus-visible {
+    @apply outline-butter;
   }
 
   .bg-paper :focus-visible {
-    @apply outline-signal;
+    @apply outline-cobalt;
   }
 
   ::selection {
-    @apply bg-signal text-paper;
+    @apply bg-butter text-ink;
   }
 
   @media (prefers-reduced-motion: reduce) {

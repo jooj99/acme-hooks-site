@@ -1,23 +1,25 @@
 import Link from "next/link";
+import { PastryIcon } from "@/components/pastry-icon";
 import { formatDate, posts } from "@/lib/posts";
 
 /** Blog posts, newest first. */
 export function PostList() {
   return (
-    <ul className="border-t border-ink">
+    <ul className="grid gap-4 md:grid-cols-2">
       {posts.map((post) => (
-        <li key={post.slug} className="border-b border-line">
+        <li key={post.slug}>
           <Link
             href={`/blog/${post.slug}`}
-            className="group grid gap-3 py-10 lg:grid-cols-[12rem_1fr_1fr] lg:gap-8"
+            className="group flex h-full flex-col rounded-card bg-pink-soft p-7 sm:p-9"
           >
-            <time dateTime={post.date} className="font-mono text-label text-muted lg:pt-3">
-              {formatDate(post.date)}
-            </time>
-            <h2 className="max-w-[18ch] text-title font-light text-balance underline-offset-4 group-hover:underline group-hover:decoration-1">
+            <PastryIcon pastry={post.pastry} className="size-32" />
+            <h2 className="mt-10 font-display text-title text-balance text-cobalt underline-offset-4 group-hover:underline group-hover:decoration-2">
               {post.title}
             </h2>
-            <p className="max-w-prose text-muted lg:pt-2">{post.description}</p>
+            <p className="mt-4 mb-8 max-w-prose">{post.description}</p>
+            <time dateTime={post.date} className="mt-auto text-small text-muted">
+              {formatDate(post.date)}
+            </time>
           </Link>
         </li>
       ))}

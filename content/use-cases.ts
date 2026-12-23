@@ -1,96 +1,93 @@
-import type { Sound } from "@/lib/spectrogram";
+import type { Pastry } from "@/content/products";
 
 export type UseCase = {
   slug: string;
   name: string;
   title: string;
   description: string;
-  /** Spectrogram shown with this use case. */
-  sound: Sound;
-  /** Requests a team might give its agent. */
-  requests: string[];
+  /** Pastry drawn with this use case. */
+  pastry: Pastry;
+  /** Questions the plan settles. */
+  questions: string[];
   benefits: { title: string; body: string }[];
 };
 
 export const useCases: UseCase[] = [
   {
-    slug: "machines",
-    name: "Machines",
-    title: "Hear the fault before the shutdown",
-    description:
-      "Put a microphone in the plant room, and let your agent tell you when something starts to sound wrong.",
-    sound: "pump-room",
-    requests: [
-      "What changed in the pump room between Monday and Friday?",
-      "Find every start-up that took longer than ten seconds.",
-      "Tell the maintenance channel when you hear this knock again.",
+    slug: "bakeries",
+    name: "Bakeries",
+    title: "Bake for the day you will have",
+    description: "A number for every product, ready before the first batch goes in.",
+    pastry: "sourdough",
+    questions: [
+      "How much dough do we mix tonight?",
+      "Is it worth a second bake at eleven?",
+      "What do we cut back on when it rains?",
     ],
     benefits: [
       {
-        title: "Start with one example",
-        body: "Mark a fault once and ask for others like it. Your agent collects the examples a detector needs.",
+        title: "Dough decided early",
+        body: "Sourdough starts the day before, so its number comes the day before too.",
       },
       {
-        title: "Compare any two days",
-        body: "Ask what is new, what is louder and what has stopped. Every answer comes with timestamps to play.",
+        title: "A second bake on purpose",
+        body: "A text arrives while the oven is still warm, not when the shelf is already empty.",
       },
       {
-        title: "Works on old machines",
-        body: "A microphone does not care how old the pump is, or whether it was built with a data port.",
+        title: "One sheet on the wall",
+        body: "The plan prints on a single page that anyone on the early shift can follow.",
       },
     ],
   },
   {
-    slug: "support-calls",
-    name: "Support calls",
-    title: "Read the call, and hear it too",
-    description:
-      "Find the long silences, the interruptions and the third transfer that a transcript leaves out.",
-    sound: "support-call",
-    requests: [
-      "Which calls had more than a minute of hold music?",
-      "Find calls where both people talk at once.",
-      "Show me where callers ask to cancel, and what happened just before.",
+    slug: "cafes",
+    name: "Cafes",
+    title: "Order pastries you will sell",
+    description: "For cafes that buy in. Get tomorrow’s order right before the supplier’s cutoff.",
+    pastry: "croissant",
+    questions: [
+      "How many croissants do we order for Monday?",
+      "Which pastry never survives past ten?",
+      "Do we need extra for the school break?",
     ],
     benefits: [
       {
-        title: "More than the words",
-        body: "Pauses, overlaps and hold time are searchable, next to what was said.",
+        title: "Ready before the cutoff",
+        body: "Tell us when your supplier stops taking orders. The plan is done an hour before.",
       },
       {
-        title: "Every call, not a sample",
-        body: "Review all of them against the same questions, then listen to the few that matter.",
+        title: "Less in the trash",
+        body: "Pastries you buy in cost more than ones you bake, so the plan leans to the careful side.",
       },
       {
-        title: "Checkable answers",
-        body: "Each result links to the moment in the call, so a person can listen before anyone acts on it.",
+        title: "Orders written for you",
+        body: "Copy the finished list into an email, or let us send it to your supplier.",
       },
     ],
   },
   {
-    slug: "field-recording",
-    name: "Field recording",
-    title: "A season of audio, sorted by morning",
-    description:
-      "Turn months of recordings from the field into a list of species, times and places you can check.",
-    sound: "dawn-chorus",
-    requests: [
-      "When does the first bird call each morning at site four?",
-      "Find anything that sounds like a chainsaw.",
-      "Train a detector on these six owl calls and run it on the whole season.",
+    slug: "several-shops",
+    name: "Several shops",
+    title: "One oven, every counter",
+    description: "Bake once in the central kitchen, and send each shop what it will sell.",
+    pastry: "bagel",
+    questions: [
+      "How do we split 300 bagels between four shops?",
+      "Which shop runs out first on a Sunday?",
+      "Can the station shop take what the park shop cannot sell?",
     ],
     benefits: [
       {
-        title: "Skip the wind",
-        body: "Rain, wind and empty hours are set aside first, so you only review what is left.",
+        title: "A plan for each counter",
+        body: "The shop by the station and the shop by the park have different mornings, and different numbers.",
       },
       {
-        title: "Your species, your labels",
-        body: "Train on the calls you care about, including the ones no public model has heard of.",
+        title: "Packing lists for the van",
+        body: "Each shop gets its own list, sorted in the order the van makes its stops.",
       },
       {
-        title: "Nothing to move",
-        body: "Recordings stay in your own storage. We read them there and write back the results.",
+        title: "Move it, don’t toss it",
+        body: "When one shop is slow and another is busy, we suggest what to move and when.",
       },
     ],
   },

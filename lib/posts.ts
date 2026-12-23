@@ -1,12 +1,15 @@
 import type { MDXContent } from "mdx/types";
-import * as transcript from "@/content/blog/a-transcript-is-not-a-recording.mdx";
-import * as detector from "@/content/blog/how-to-teach-a-detector-a-new-sound.mdx";
+import * as croissants from "@/content/blog/how-many-croissants-should-you-bake.mdx";
+import * as sellingOut from "@/content/blog/selling-out-hides-your-best-days.mdx";
+import type { Pastry } from "@/content/products";
 
 export type PostMetadata = {
   title: string;
   description: string;
   /** Publication date, YYYY-MM-DD. */
   date: string;
+  /** Pastry drawn next to the post. */
+  pastry: Pastry;
 };
 
 export type Post = PostMetadata & {
@@ -17,14 +20,14 @@ export type Post = PostMetadata & {
 /** All blog posts, newest first. Import a new .mdx file above and list it here. */
 export const posts: Post[] = [
   {
-    slug: "a-transcript-is-not-a-recording",
-    ...transcript.metadata,
-    Content: transcript.default,
+    slug: "how-many-croissants-should-you-bake",
+    ...croissants.metadata,
+    Content: croissants.default,
   },
   {
-    slug: "how-to-teach-a-detector-a-new-sound",
-    ...detector.metadata,
-    Content: detector.default,
+    slug: "selling-out-hides-your-best-days",
+    ...sellingOut.metadata,
+    Content: sellingOut.default,
   },
 ].sort((a, b) => b.date.localeCompare(a.date));
 

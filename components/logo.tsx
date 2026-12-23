@@ -1,12 +1,15 @@
 import { site } from "@/content/site";
 
-/** Level-meter W and company name. Inherits text color. */
+/** Cinnamon-roll mark and company name. Inherits text color. */
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2.5 text-heading font-light">
-      <svg viewBox="0 0 23 18" aria-hidden="true" className="h-4.5 w-auto shrink-0">
-        <path d="M0 0h3v18H0zM5 9h3v9H5zM10 4h3v14h-3zM15 9h3v9h-3z" fill="currentColor" />
-        <path d="M20 0h3v18h-3z" className="fill-signal" />
+    <span className="inline-flex items-center gap-2 font-display text-heading whitespace-nowrap">
+      <svg viewBox="7 6 34 32" aria-hidden="true" className="size-7 shrink-0">
+        <path
+          d="M22 24a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0a15 15 0 0 1 28-7.500"
+          className="fill-none stroke-current stroke-4"
+          strokeLinecap="round"
+        />
       </svg>
       {site.name}
     </span>

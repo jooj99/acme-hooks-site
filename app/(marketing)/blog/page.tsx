@@ -1,20 +1,26 @@
 import { CTA } from "@/components/cta";
+import { Frame } from "@/components/frame";
 import { PostList } from "@/components/post-list";
-import { Section } from "@/components/section";
+import { PageHeader } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Blog",
-  description: "Practical notes on recording, labelling and searching sound.",
+  description: "Practical arithmetic for people who bake for a living.",
   path: "/blog",
 });
 
 export default function BlogPage() {
   return (
     <>
-      <Section as="h1" title="Notes on listening">
+      <PageHeader
+        title="Notes from the counter"
+        intro="Practical arithmetic for people who bake for a living."
+      />
+
+      <Frame className="pt-12 pb-section">
         <PostList />
-      </Section>
+      </Frame>
 
       <CTA />
     </>

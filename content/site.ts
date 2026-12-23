@@ -1,9 +1,9 @@
 export const site = {
   name: "Wako Labs",
-  headline: "Give your agent ears",
-  tagline: "Audio infrastructure for AI agents.",
+  headline: "Sell out at closing time, not at noon",
+  tagline: "Bake planning for independent bakeries.",
   description:
-    "Audio infrastructure for AI agents. Wako Labs lets the agent you already use search recordings, learn new sounds and listen to every new file.",
+    "Wako Labs tells independent bakeries how much of everything to bake tomorrow, from past sales, the weather and what is happening on the street.",
 };
 
 export const demoHref = "/#demo";

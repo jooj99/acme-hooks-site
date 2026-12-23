@@ -1,6 +1,6 @@
 # Wako Labs site
 
-Marketing site and web app for Wako Labs, audio infrastructure for AI agents. Built with Next.js (App Router), TypeScript, Tailwind CSS and MDX.
+Marketing site and web app for Wako Labs, bake planning for independent bakeries. Built with Next.js (App Router), TypeScript, Tailwind CSS and MDX.
 
 ## Setup
 
@@ -31,27 +31,28 @@ app/(marketing) Public pages, with the shared header and footer
 app/login/      Demo login. Sets the session cookie.
 app/app/        Dashboard. Redirects to /login without a session.
 app/api/demo/   Demo request endpoint. Validates input, stores nothing.
-app/llms.txt/   Plain-text overview of the site for AI agents
 components/     Shared components (Header, Footer, Button, Section, CTA)
-                and page visuals (ListeningDemo, Spectrogram, AgentSession)
-content/        Copy and data: site.ts, pricing.ts, use-cases.ts, blog posts
-lib/            Helpers: site URL, metadata, session, posts, spectrograms
+                and page visuals (BakePlanner, PlanBreakdown, PastryIcon)
+content/        Copy and data: site.ts, pricing.ts, products.ts, use-cases.ts,
+                blog posts
+lib/            Helpers: site URL, metadata, session, posts, bake plan
 ```
 
 - **Pricing:** plan names, prices and limits live only in `content/pricing.ts`. Pages read from it, so don't type a price into a page.
-- **Use cases:** add an entry to `content/use-cases.ts`. The page, index, footer, sitemap and `llms.txt` pick it up.
+- **Use cases:** add an entry to `content/use-cases.ts`. The page, index, footer and sitemap pick it up.
+- **Sample bakery:** products and their sales effects live in `content/products.ts`. The planner, the breakdown and the dashboard all use `lib/bake-plan.ts`.
 - **Blog posts:** add an `.mdx` file to `content/blog/` that exports `metadata`, then list it in `lib/posts.ts`.
 - **App pages:** call `requireSession()` in every page and Server Action under `app/app/`. The demo session is a fixed cookie value, not real authentication.
 
 ## Design conventions
 
-- Colors, fonts, type sizes and layout spacing are tokens in `app/globals.css`. Use the token utilities (`bg-paper`, `text-muted`, `py-section`), not raw values.
-- Mostly black on off-white. Red (`signal`) is for detections, links, errors and the closing call to action.
-- The `heat` colors are the spectrogram scale. Don't use them for interface elements on a light background.
-- Headlines are light sans-serif in sentence case, without a full stop. Monospace is for file names, times and code.
-- Square corners and 1px borders. No shadows or gradients.
-- Spectrograms are drawn in code by `lib/spectrogram.ts`. Label sample data and synthesized audio as such.
-- Use `Section` for page sections and `Button` for every button or button-style link.
+- Colors, fonts, type sizes, radii and layout spacing are tokens in `app/globals.css`. Use the token utilities (`bg-pink`, `text-muted`, `rounded-card`), not raw values.
+- Large areas of flat color: pink for page tops, butter and cobalt for sections, cobalt for headlines and buttons. The `crust` colors are for food and charts.
+- Bagel Fat One (`font-display`) is for headlines and big numbers. Everything else is Instrument Sans.
+- Rounded cards and pill buttons. No shadows or gradients.
+- Pastries are SVGs in `components/pastry-icon.tsx`. Add new ones there, in the same flat style.
+- Label sample data as such.
+- Start a page with `PageHeader`, use `Section` for the rest, and use `Button` for every button or button-style link.
 - Copy is plain and specific. No invented customers, quotes or usage numbers.
 
 ## Contributing

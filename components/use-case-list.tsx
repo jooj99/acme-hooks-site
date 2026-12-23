@@ -1,24 +1,29 @@
 import Link from "next/link";
-import { Spectrogram } from "@/components/spectrogram";
+import { PastryIcon } from "@/components/pastry-icon";
 import { useCases } from "@/content/use-cases";
 
-/** Linked use cases, each with the spectrogram of a typical recording. */
+/** Linked use cases on colored cards. */
 export function UseCaseList({ headingLevel: Heading }: { headingLevel: "h2" | "h3" }) {
+  const colors = ["bg-pink", "bg-butter", "bg-cobalt-soft"];
+
   return (
-    <ul className="grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-3">
-      {useCases.map((useCase) => (
+    <ul className="grid gap-4 lg:grid-cols-3">
+      {useCases.map((useCase, index) => (
         <li key={useCase.slug}>
-          <Link href={`/use-cases/${useCase.slug}`} className="group block">
-            <Spectrogram
-              sound={useCase.sound}
-              columns={120}
-              rows={96}
-              className="h-64 w-full lg:h-80"
+          <Link
+            href={`/use-cases/${useCase.slug}`}
+            className={`group flex h-full flex-col justify-between gap-10 overflow-hidden rounded-card p-7 ${colors[index % colors.length]}`}
+          >
+            <div>
+              <Heading className="font-display text-title text-cobalt underline-offset-4 group-hover:underline group-hover:decoration-2">
+                {useCase.name}
+              </Heading>
+              <p className="mt-3">{useCase.description}</p>
+            </div>
+            <PastryIcon
+              pastry={useCase.pastry}
+              className="-mr-12 -mb-14 size-56 self-end transition-transform duration-300 group-hover:-rotate-12 motion-reduce:transition-none"
             />
-            <Heading className="mt-6 text-heading font-light underline-offset-4 group-hover:underline">
-              {useCase.name} <span aria-hidden="true">→</span>
-            </Heading>
-            <p className="mt-2 max-w-prose text-muted">{useCase.description}</p>
           </Link>
         </li>
       ))}

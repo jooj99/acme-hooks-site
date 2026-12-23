@@ -1,34 +1,35 @@
 import { Button } from "@/components/button";
-import { formatHours, formatPrice, plans } from "@/content/pricing";
+import { formatPrice, formatShops, plans } from "@/content/pricing";
 import { demoHref } from "@/content/site";
 
-/** Pricing columns. The featured plan is shown on ink. */
+/** Pricing cards. The featured plan is shown on cobalt. */
 export function PlanList() {
   return (
-    <ul className="grid gap-6 lg:grid-cols-3">
+    <ul className="grid gap-4 lg:grid-cols-3">
       {plans.map((plan) => {
-        const line = plan.featured ? "border-inverse-line" : "border-line";
-        const muted = plan.featured ? "text-inverse-muted" : "text-muted";
+        const muted = plan.featured ? "text-cobalt-soft" : "text-muted";
 
         return (
           <li
             key={plan.id}
-            className={`flex flex-col p-6 sm:p-8 ${
-              plan.featured ? "bg-ink text-paper" : "bg-panel"
+            className={`flex flex-col rounded-card p-7 sm:p-9 ${
+              plan.featured ? "bg-cobalt text-paper" : "bg-pink-soft"
             }`}
           >
-            <h2 className="text-heading font-light">{plan.name}</h2>
-            <p className={`mt-2 text-small lg:min-h-11 ${muted}`}>{plan.description}</p>
-            <p className="mt-8 whitespace-nowrap">
-              <span className="text-display font-light">{formatPrice(plan.price)}</span>
+            <h2 className="text-heading font-semibold">{plan.name}</h2>
+            <p className="mt-4 whitespace-nowrap">
+              <span
+                className={`font-display text-display ${plan.featured ? "text-butter" : "text-cobalt"}`}
+              >
+                {formatPrice(plan.price)}
+              </span>
               <span className={`text-small ${muted}`}> /mo</span>
             </p>
-            <p className="mt-4">{formatHours(plan.hoursPerMonth)} hours of audio a month</p>
-            <ul className={`mt-8 mb-10 border-t text-small ${line}`}>
+            <p className="mt-3 text-lead font-semibold">{formatShops(plan.shops)}</p>
+            <p className={`mt-2 ${muted}`}>{plan.description}</p>
+            <ul className="mt-6 mb-9 list-disc space-y-2 pl-5">
               {plan.features.map((feature) => (
-                <li key={feature} className={`border-b py-3 ${line}`}>
-                  {feature}
-                </li>
+                <li key={feature}>{feature}</li>
               ))}
             </ul>
             <Button

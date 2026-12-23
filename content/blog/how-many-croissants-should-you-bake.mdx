@@ -1,0 +1,56 @@
+export const metadata = {
+  title: "How many croissants should you bake?",
+  description: "Not the average. The right number depends on what a leftover costs you.",
+  date: "2026-12-16",
+  pastry: "croissant",
+};
+
+Most bakeries answer this with the average. You sold about 100 croissants on each of the last few Saturdays, so you bake 100.
+
+The average is a fair guess at what you will sell. It is not the best number to bake, because being wrong by one croissant costs more in one direction than in the other.
+
+## Two kinds of wrong
+
+Say a croissant sells for $4 and the ingredients cost $1.
+
+- **Bake one too few,** and you miss a sale. That costs you the $3 you would have made.
+- **Bake one too many,** and it goes in the trash. That costs you the $1 of ingredients.
+
+Running out is three times as expensive as a leftover. So you should lean toward baking more, and the numbers tell you how far to lean:
+
+```text
+cost of too few / (cost of too few + cost of too many)
+3 / (3 + 1) = 75%
+```
+
+Bake enough to cover demand on 75% of days. On the other 25%, you will run out, and that is fine.
+
+## Try it with real Saturdays
+
+Here is what a shop could have sold on eight Saturdays, from lowest to highest:
+
+```text
+84   90   92   96   101   104   112   125
+```
+
+The average is about 100. To cover 75% of these days, count six of the eight from the left: 104. That is your number.
+
+Four croissants may not sound like much. It is four croissants every Saturday, for every product you sell.
+
+## When to lean the other way
+
+Now take a slice of fancy cake that sells for $5 and costs $3 to make. One too few costs $2, and one too many costs $3:
+
+```text
+2 / (2 + 3) = 40%
+```
+
+Here you should cover only 40% of days, which means baking less than you would sell on a typical one. An empty cake stand at four o’clock is not a mistake. It is the plan working.
+
+## Before you use this
+
+Two things can throw it off.
+
+Count what you could have sold, not what you did sell. If you ran out at eleven, your sales are too low for this. We wrote about that in [Selling out hides your best days](/blog/selling-out-hides-your-best-days).
+
+And count only the costs that change with one more croissant. If your baker is there anyway, their wages belong somewhere else.
