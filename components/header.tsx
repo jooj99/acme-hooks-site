@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header className="z-10 border-b border-line bg-paper sm:sticky sm:top-0">
       <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-gutter sm:gap-x-8">
-        <Link href="/" className="py-4">
+        <Link href="/" className="py-4.5">
           <Logo />
         </Link>
         <Button href={demoHref} className="ml-auto sm:order-last sm:ml-0">

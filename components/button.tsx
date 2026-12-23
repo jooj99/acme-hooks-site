@@ -6,10 +6,10 @@ const base =
 
 const variants = {
   primary:
-    "border-primary bg-primary text-paper hover:border-primary-strong hover:bg-primary-strong",
+    "border-ink bg-ink text-paper hover:border-signal hover:bg-signal",
   secondary: "border-ink text-ink hover:bg-ink hover:text-paper",
-  /** For use on a primary-colored background. */
-  inverse: "border-paper bg-paper text-primary hover:bg-panel",
+  /** For use on an ink or signal background. */
+  inverse: "border-paper bg-paper text-ink hover:bg-panel",
 };
 
 type SharedProps = {

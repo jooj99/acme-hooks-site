@@ -36,39 +36,31 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-ink text-paper">
-      <Frame className="border-transparent">
-        <div className="grid gap-stack px-gutter pt-section pb-stack lg:grid-cols-[2fr_5fr]">
-          <div>
-            <Logo />
-            <p className="mt-3 text-small text-inverse-muted">{site.tagline}</p>
-          </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {columns.map((column) => (
-              <div key={column.title}>
-                <p className="font-mono text-label text-inverse-muted">{column.title}</p>
-                <ul className="mt-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="inline-block py-1.5 text-small underline-offset-4 hover:underline"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
+    <footer className="bg-ink text-paper">
+      <Frame className="grid gap-16 py-section lg:grid-cols-[2fr_5fr]">
+        <div>
+          <Logo />
+          <p className="mt-3 text-small text-inverse-muted">{site.tagline}</p>
         </div>
-        <p
-          aria-hidden="true"
-          className="px-gutter pt-stack font-serif text-wordmark whitespace-nowrap text-primary select-none"
-        >
-          {site.name}
-        </p>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          {columns.map((column) => (
+            <div key={column.title}>
+              <p className="text-small text-inverse-muted">{column.title}</p>
+              <ul className="mt-3">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-block py-1.5 text-small underline-offset-4 hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </Frame>
     </footer>
   );

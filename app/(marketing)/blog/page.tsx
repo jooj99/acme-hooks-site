@@ -5,20 +5,15 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Blog",
-  description: "Practical notes on receiving, retrying and monitoring webhooks.",
+  description: "Practical notes on recording, labelling and searching sound.",
   path: "/blog",
 });
 
 export default function BlogPage() {
   return (
     <>
-      <Section
-        as="h1"
-        flush
-        title="Notes on webhooks."
-        intro="How they break, and what to do about it."
-      >
-        <PostList headingLevel="h2" />
+      <Section as="h1" title="Notes on listening">
+        <PostList />
       </Section>
 
       <CTA />

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CardGrid } from "@/components/card-grid";
 import { CTA } from "@/components/cta";
 import { Section } from "@/components/section";
+import { Spectrogram } from "@/components/spectrogram";
 import { getUseCase, useCases } from "@/content/use-cases";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: UseCasePageProps): Promise<Me
   if (!useCase) notFound();
 
   return pageMetadata({
-    title: `${useCase.name} webhook monitoring`,
+    title: useCase.name,
     description: useCase.description,
     path: `/use-cases/${slug}`,
   });
@@ -33,23 +34,21 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
 
   return (
     <>
-      <Section as="h1" label={useCase.name} title={useCase.title} intro={useCase.description} />
-
-      <Section flush title="What goes missing.">
-        <dl>
-          {useCase.events.map((event) => (
-            <div
-              key={event.type}
-              className="grid gap-2 border-b border-line px-gutter py-6 last:border-b-0 md:grid-cols-[16rem_1fr]"
-            >
-              <dt className="font-mono text-small text-alert">{event.type}</dt>
-              <dd>{event.ifMissed}</dd>
-            </div>
-          ))}
-        </dl>
+      <Section as="h1" title={useCase.title} intro={useCase.description}>
+        <Spectrogram sound={useCase.sound} className="h-56 w-full md:h-80" />
       </Section>
 
-      <Section flush title="What changes.">
+      <Section title="Things to ask your agent">
+        <ul className="border-t border-ink">
+          {useCase.requests.map((request) => (
+            <li key={request} className="border-b border-line py-5 text-lead font-light">
+              {request}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Why it helps">
         <CardGrid items={useCase.benefits} />
       </Section>
 

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const sessionCookie = "acme_session";
+const sessionCookie = "wako_session";
 const demoSession = "demo";
 
 export const cookieOptions = {

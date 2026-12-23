@@ -3,7 +3,7 @@ export type Plan = {
   name: string;
   /** US dollars per month. */
   price: number;
-  eventsPerMonth: number;
+  hoursPerMonth: number;
   description: string;
   features: string[];
   featured?: boolean;
@@ -15,54 +15,54 @@ export const plans: Plan[] = [
     id: "free",
     name: "Free",
     price: 0,
-    eventsPerMonth: 10_000,
-    description: "For side projects and for finding out what you have been missing.",
-    features: ["1 endpoint", "3 days of event history", "Automatic retries", "Email alerts"],
+    hoursPerMonth: 10,
+    description: "Enough to find out whether your recordings have anything to say.",
+    features: ["1 project", "Questions and search", "1 detector", "Uploads up to 1 hour each"],
   },
   {
-    id: "pro",
-    name: "Pro",
-    price: 29,
-    eventsPerMonth: 250_000,
-    description: "For products where a missed webhook becomes a support ticket.",
+    id: "studio",
+    name: "Studio",
+    price: 39,
+    hoursPerMonth: 200,
+    description: "For one team with a folder of audio and a sound to look for.",
     features: [
-      "20 endpoints",
-      "30 days of event history",
-      "Custom retry policies",
-      "Email, Slack and PagerDuty alerts",
+      "10 projects",
+      "20 detectors",
+      "Pipelines on new files",
+      "Read from your own storage",
     ],
     featured: true,
   },
   {
-    id: "scale",
-    name: "Scale",
-    price: 199,
-    eventsPerMonth: 5_000_000,
-    description: "For teams running several services behind a lot of webhooks.",
+    id: "fleet",
+    name: "Fleet",
+    price: 249,
+    hoursPerMonth: 2_000,
+    description: "For many microphones that never switch off.",
     features: [
-      "Unlimited endpoints",
-      "90 days of event history",
-      "Bulk replay",
-      "Alert routing by endpoint",
+      "Unlimited projects",
+      "Unlimited detectors",
+      "Live streams",
+      "Results sent to your own systems",
     ],
   },
 ];
 
 export const pricingFaq = [
   {
-    question: "What counts as an event?",
+    question: "What counts as an hour?",
     answer:
-      "One webhook received from a provider. Retries of that webhook are free. Charging you more because your server was down would be a strange way to help.",
+      "An hour of audio we listen to for the first time. Asking more questions about the same recording does not use more hours.",
   },
   {
-    question: "What happens if I go over my limit?",
+    question: "Does training cost extra?",
     answer:
-      "We keep accepting and forwarding events, and we email you. If it happens two months in a row, we ask you to move up a plan.",
+      "No. Training a detector is included in every plan, and so is training it again when the first version is wrong.",
   },
   {
-    question: "Can I change plans later?",
+    question: "What does my agent cost?",
     answer:
-      "Yes, in either direction. Upgrades apply immediately. Downgrades apply at the start of the next billing month.",
+      "Whatever its maker charges you. We bill for listening, and your agent’s provider bills for the agent.",
   },
 ];
 
@@ -70,6 +70,6 @@ export function formatPrice(price: number): string {
   return `$${price.toLocaleString("en-US")}`;
 }
 
-export function formatEvents(events: number): string {
-  return events.toLocaleString("en-US");
+export function formatHours(hours: number): string {
+  return hours.toLocaleString("en-US");
 }

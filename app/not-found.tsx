@@ -7,9 +7,9 @@ export default function NotFound() {
     <MarketingShell>
       <Section
         as="h1"
-        label="404"
-        title="This page was not delivered."
-        intro="We would retry it, but it does not exist."
+        lead="404"
+        title="Nothing but silence"
+        intro="There is no page at this address."
       >
         <Button href="/">Back to home</Button>
       </Section>

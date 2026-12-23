@@ -1,17 +1,17 @@
 "use client";
 
 import { useActionState } from "react";
-import { updateAlertSettings } from "@/app/app/actions";
+import { updateDetectorSettings } from "@/app/app/actions";
 import { Button } from "@/components/button";
 import { controlProps, Field } from "@/components/field";
 
-type AlertSettingsFormProps = {
+type DetectorSettingsFormProps = {
   settings: { channel: string; threshold: string };
   channels: readonly { value: string; label: string }[];
 };
 
-export function AlertSettingsForm({ settings, channels }: AlertSettingsFormProps) {
-  const [state, formAction, pending] = useActionState(updateAlertSettings, {
+export function DetectorSettingsForm({ settings, channels }: DetectorSettingsFormProps) {
+  const [state, formAction, pending] = useActionState(updateDetectorSettings, {
     values: settings,
     errors: {},
     saved: false,
@@ -20,11 +20,11 @@ export function AlertSettingsForm({ settings, channels }: AlertSettingsFormProps
 
   return (
     <form action={formAction} noValidate className="grid gap-6">
-      <Field id="alert-channel" label="Send alerts to" error={errors.channel}>
+      <Field id="result-channel" label="Send results to" error={errors.channel}>
         {/* React resets the form after an action. The key keeps the submitted option selected. */}
         <select
           key={values.channel}
-          {...controlProps("alert-channel", errors.channel)}
+          {...controlProps("result-channel", errors.channel)}
           name="channel"
           defaultValue={values.channel}
         >
@@ -35,13 +35,13 @@ export function AlertSettingsForm({ settings, channels }: AlertSettingsFormProps
           ))}
         </select>
       </Field>
-      <Field id="alert-threshold" label="Failed attempts before alerting" error={errors.threshold}>
+      <Field id="detector-threshold" label="Report sounds above (% confidence)" error={errors.threshold}>
         <input
-          {...controlProps("alert-threshold", errors.threshold)}
+          {...controlProps("detector-threshold", errors.threshold)}
           name="threshold"
           type="number"
-          min={1}
-          max={7}
+          min={50}
+          max={99}
           required
           defaultValue={values.threshold}
         />
@@ -50,7 +50,7 @@ export function AlertSettingsForm({ settings, channels }: AlertSettingsFormProps
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </Button>
-        <p role="status" className="mt-4 text-small text-primary empty:hidden">
+        <p role="status" className="mt-4 text-small text-signal empty:hidden">
           {state.saved && !pending ? "Settings saved." : null}
         </p>
       </div>

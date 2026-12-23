@@ -11,7 +11,7 @@ const labels: Record<DemoField, string> = {
   name: "Name",
   email: "Work email",
   company: "Company",
-  message: "What are your webhooks doing? (optional)",
+  message: "What do you want to listen for? (optional)",
 };
 
 export function DemoForm() {
@@ -46,9 +46,9 @@ export function DemoForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="border border-primary p-6">
-        <p className="font-serif text-heading">Request received.</p>
-        <p className="mt-2 text-muted">Thanks. That one got through on the first attempt.</p>
+      <div role="status" className="border border-ink p-6">
+        <p className="font-light text-heading">Request received.</p>
+        <p className="mt-2 text-muted">Thanks. We heard you the first time.</p>
       </div>
     );
   }
@@ -89,7 +89,7 @@ export function DemoForm() {
           {status === "sending" ? "Sending…" : "Request a demo"}
         </Button>
         {status === "error" && (
-          <p role="alert" className="mt-4 text-small text-alert">
+          <p role="alert" className="mt-4 text-small text-signal">
             The request failed. Check your connection and try again.
           </p>
         )}

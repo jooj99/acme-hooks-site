@@ -2,11 +2,12 @@ import { CTA } from "@/components/cta";
 import { PlanList } from "@/components/plan-list";
 import { Section } from "@/components/section";
 import { pricingFaq } from "@/content/pricing";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Pricing",
-  description: "Acme Hooks pricing, based on how many webhook events you receive each month.",
+  description: `${site.name} pricing, based on how many hours of audio you listen to each month.`,
   path: "/pricing",
 });
 
@@ -15,22 +16,18 @@ export default function PricingPage() {
     <>
       <Section
         as="h1"
-        flush
-        title="Pay for events, not for outages."
-        intro="Plans are based on events per month. Retries are free on all of them."
+        title="Pay by the hour of audio"
+        intro="Ask as many questions as you like. Training detectors is included in every plan."
       >
-        <PlanList headingLevel="h2" />
+        <PlanList />
       </Section>
 
-      <Section flush title="Questions, answered.">
-        <dl className="grid md:grid-cols-3">
+      <Section title="Common questions">
+        <dl className="grid gap-8 md:grid-cols-3">
           {pricingFaq.map((item) => (
-            <div
-              key={item.question}
-              className="border-b border-line px-gutter py-stack last:border-b-0 md:border-b-0 md:not-last:border-r"
-            >
-              <dt className="font-serif text-heading">{item.question}</dt>
-              <dd className="mt-4 text-muted">{item.answer}</dd>
+            <div key={item.question} className="border-t border-ink pt-5">
+              <dt className="text-heading font-light">{item.question}</dt>
+              <dd className="mt-3 text-muted">{item.answer}</dd>
             </div>
           ))}
         </dl>

@@ -1,103 +1,81 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/button";
-import { Console } from "@/components/console";
+import { AgentSession } from "@/components/agent-session";
+import { Capabilities } from "@/components/capabilities";
+import { CardGrid } from "@/components/card-grid";
+import { ConnectBox } from "@/components/connect-box";
 import { DemoForm } from "@/components/demo-form";
-import { FeatureGrid } from "@/components/feature-grid";
 import { Frame } from "@/components/frame";
-import { OutageComparison } from "@/components/outage-comparison";
-import { PlanList } from "@/components/plan-list";
-import { PostList } from "@/components/post-list";
+import { ListeningDemo } from "@/components/listening-demo";
 import { Section } from "@/components/section";
-import { SetupDiagram } from "@/components/setup-diagram";
-import { demoHref, site } from "@/content/site";
+import { UseCaseList } from "@/components/use-case-list";
+import { formatHours, plans } from "@/content/pricing";
+import { site } from "@/content/site";
+import { getConnectUrl } from "@/lib/connect-url";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: site.name, description: site.description, path: "/" }),
-  title: { absolute: `${site.name}: webhook monitoring for developers` },
+  title: { absolute: `${site.name}: audio infrastructure for AI agents` },
 };
 
-const demoTopics = [
-  "Your own endpoint, connected during the call",
-  "A failed event, from first attempt to replay",
-  "Retry and alert settings that fit your team",
+const ownership = [
+  {
+    title: "We read files where they are",
+    body: "Connect your own storage and the recordings stay in it. We listen there and keep only the results.",
+  },
+  {
+    title: "You own the detectors",
+    body: "Anything you train is yours, along with the examples it learned from. Export it whenever you like.",
+  },
+  {
+    title: `The first ${formatHours(plans[0].hoursPerMonth)} hours are free`,
+    body: "Every month, with no card. That is enough to know whether this is useful to you.",
+  },
 ];
 
 export default function HomePage() {
+  const connectUrl = getConnectUrl();
+
   return (
     <>
       <section>
-        <Frame className="grid gap-8 px-gutter pt-section pb-16 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
-          <h1 className="max-w-[10ch] font-serif text-display">{site.headline}</h1>
-          <div>
+        <Frame className="pt-section pb-16">
+          <h1 className="text-display font-light text-balance">{site.headline}</h1>
+          <div className="mt-10 grid gap-8 lg:grid-cols-2 lg:gap-16">
             <p className="max-w-prose text-lead text-muted">
-              Acme Hooks sits between your providers and your endpoints. It catches failed
-              webhooks, retries them, and tells your team what broke.
+              {site.name} is audio infrastructure for AI agents. The agent you already use can
+              search recordings, learn a new sound, and listen to every file that comes in.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={demoHref}>Request a demo</Button>
-              <Button href="/pricing" variant="secondary">
-                See pricing
-              </Button>
-            </div>
+            <ConnectBox url={connectUrl} />
           </div>
         </Frame>
-        <div className="bg-primary">
-          <Frame inverse className="px-gutter pt-gutter lg:pt-16">
-            <Console />
-          </Frame>
-        </div>
+        <ListeningDemo />
       </section>
 
-      <Section
-        flush
-        title="Everything between “sent” and “handled”."
-        intro="Most webhook bugs are found weeks later by someone asking why their account is wrong. We would like to shorten that."
-      >
-        <FeatureGrid />
+      <Section lead="What you get" title="Answers, detectors and pipelines from your audio">
+        <Capabilities />
       </Section>
 
-      <Section
-        flush
-        title="The same outage, twice."
-        intro="Webhooks fail at night, quietly, on somebody else’s server. What happens next depends on who is watching."
-      >
-        <OutageComparison />
+      <Section lead="Set up once" title="Paste one line, then ask for what you need">
+        <AgentSession connectUrl={connectUrl} />
       </Section>
 
-      <Section
-        title="Setup is one URL."
-        intro="Change it in your provider’s dashboard. We pass the original body and headers through, so your signature checks keep working."
-      >
-        <SetupDiagram />
+      <Section title="Put your recordings to work">
+        <UseCaseList headingLevel="h3" />
       </Section>
 
-      <Section
-        flush
-        title="Pay for events, not for outages."
-        intro="Plans are based on events per month. Retries are free on all of them."
-      >
-        <PlanList headingLevel="h3" />
+      <Section title="Your recordings stay yours">
+        <CardGrid items={ownership} />
       </Section>
 
-      <Section flush title="Notes on webhooks." intro="How they break, and what to do about it.">
-        <PostList headingLevel="h3" />
-      </Section>
-
-      <section id="demo" className="scroll-mt-16 bg-primary text-paper">
-        <Frame inverse className="grid gap-stack px-gutter py-section lg:grid-cols-2 lg:gap-16">
+      <section id="demo" className="scroll-mt-16 bg-signal text-paper">
+        <Frame className="grid gap-stack py-section lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="font-serif text-title text-balance">Bring your worst endpoint.</h2>
-            <p className="mt-5 max-w-prose text-lead text-inverse-muted">
-              A demo takes twenty minutes, with an engineer. Here is what we cover:
+            <h2 className="text-title font-light text-balance">Bring us a recording</h2>
+            <p className="mt-5 max-w-prose text-lead">
+              Tell us what you need to hear in it. In a twenty-minute demo, an engineer will show
+              you what a detector for it would take.
             </p>
-            <ul className="mt-8 border-t border-inverse-line">
-              {demoTopics.map((topic) => (
-                <li key={topic} className="border-b border-inverse-line py-4">
-                  {topic}
-                </li>
-              ))}
-            </ul>
           </div>
           <div className="self-start bg-paper p-6 text-ink sm:p-8">
             <DemoForm />

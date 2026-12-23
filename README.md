@@ -1,6 +1,6 @@
-# Acme Hooks site
+# Wako Labs site
 
-Marketing site and web app for Acme Hooks, webhook monitoring for developers. Built with Next.js (App Router), TypeScript, Tailwind CSS and MDX.
+Marketing site and web app for Wako Labs, audio infrastructure for AI agents. Built with Next.js (App Router), TypeScript, Tailwind CSS and MDX.
 
 ## Setup
 
@@ -31,24 +31,26 @@ app/(marketing) Public pages, with the shared header and footer
 app/login/      Demo login. Sets the session cookie.
 app/app/        Dashboard. Redirects to /login without a session.
 app/api/demo/   Demo request endpoint. Validates input, stores nothing.
+app/llms.txt/   Plain-text overview of the site for AI agents
 components/     Shared components (Header, Footer, Button, Section, CTA)
-                and page visuals (Console, FeatureGrid, OutageComparison)
-content/        Copy and data: pricing.ts, use-cases.ts, site.ts, blog posts
-lib/            Helpers: site URL, metadata, session, posts, form validation
+                and page visuals (ListeningDemo, Spectrogram, AgentSession)
+content/        Copy and data: site.ts, pricing.ts, use-cases.ts, blog posts
+lib/            Helpers: site URL, metadata, session, posts, spectrograms
 ```
 
 - **Pricing:** plan names, prices and limits live only in `content/pricing.ts`. Pages read from it, so don't type a price into a page.
-- **Use cases:** add an entry to `content/use-cases.ts`. The page, index, footer and sitemap pick it up.
+- **Use cases:** add an entry to `content/use-cases.ts`. The page, index, footer, sitemap and `llms.txt` pick it up.
 - **Blog posts:** add an `.mdx` file to `content/blog/` that exports `metadata`, then list it in `lib/posts.ts`.
 - **App pages:** call `requireSession()` in every page and Server Action under `app/app/`. The demo session is a fixed cookie value, not real authentication.
 
 ## Design conventions
 
 - Colors, fonts, type sizes and layout spacing are tokens in `app/globals.css`. Use the token utilities (`bg-paper`, `text-muted`, `py-section`), not raw values.
-- Green is the primary color. Burnt orange (`alert`) is only for alerts, errors and failed events.
-- Serif for headlines, sans-serif for body text, monospace for labels and code.
+- Mostly black on off-white. Red (`signal`) is for detections, links, errors and the closing call to action.
+- The `heat` colors are the spectrogram scale. Don't use them for interface elements on a light background.
+- Headlines are light sans-serif in sentence case, without a full stop. Monospace is for file names, times and code.
 - Square corners and 1px borders. No shadows or gradients.
-- The visuals are HTML and CSS with sample data. Label anything that looks like real data.
+- Spectrograms are drawn in code by `lib/spectrogram.ts`. Label sample data and synthesized audio as such.
 - Use `Section` for page sections and `Button` for every button or button-style link.
 - Copy is plain and specific. No invented customers, quotes or usage numbers.
 

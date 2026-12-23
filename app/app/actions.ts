@@ -1,35 +1,35 @@
 "use server";
 
 import {
-  type AlertSettings,
-  type AlertSettingsErrors,
-  saveAlertSettings,
-  validateAlertSettings,
-} from "@/lib/alert-settings";
+  type DetectorSettings,
+  type DetectorSettingsErrors,
+  saveDetectorSettings,
+  validateDetectorSettings,
+} from "@/lib/detector-settings";
 import { requireSession } from "@/lib/session";
 
-export type AlertSettingsState = {
-  values: AlertSettings;
-  errors: AlertSettingsErrors;
+export type DetectorSettingsState = {
+  values: DetectorSettings;
+  errors: DetectorSettingsErrors;
   saved: boolean;
 };
 
-export async function updateAlertSettings(
-  _previous: AlertSettingsState,
+export async function updateDetectorSettings(
+  _previous: DetectorSettingsState,
   form: FormData,
-): Promise<AlertSettingsState> {
+): Promise<DetectorSettingsState> {
   await requireSession();
 
   const values = {
     channel: String(form.get("channel") ?? ""),
     threshold: String(form.get("threshold") ?? "").trim(),
   };
-  const errors = validateAlertSettings(values);
+  const errors = validateDetectorSettings(values);
 
   if (Object.keys(errors).length > 0) {
     return { values, errors, saved: false };
   }
 
-  await saveAlertSettings(values);
+  await saveDetectorSettings(values);
   return { values, errors: {}, saved: true };
 }

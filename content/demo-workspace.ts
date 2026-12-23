@@ -1,21 +1,20 @@
-import type { EventStatus } from "@/components/status-badge";
+import type { RecordingStatus } from "@/components/status-badge";
 
-type WorkspaceEvent = {
-  id: string;
-  time: string;
-  type: string;
-  endpoint: string;
-  attempts: number;
-  status: EventStatus;
+type Recording = {
+  file: string;
+  place: string;
+  length: string;
+  matches: number;
+  status: RecordingStatus;
 };
 
-/** Sample data for the demo workspace, newest first. */
-export const workspaceEvents: WorkspaceEvent[] = [
-  { id: "evt_4k92", time: "14:03:05", type: "invoice.paid", endpoint: "/hooks/billing", attempts: 1, status: "delivered" },
-  { id: "evt_4k91", time: "14:02:58", type: "user.created", endpoint: "/hooks/users", attempts: 1, status: "delivered" },
-  { id: "evt_4k88", time: "14:02:48", type: "payout.failed", endpoint: "/hooks/billing", attempts: 3, status: "failed" },
-  { id: "evt_4k85", time: "14:02:41", type: "refund.issued", endpoint: "/hooks/billing", attempts: 2, status: "retried" },
-  { id: "evt_4k84", time: "14:02:24", type: "order.shipped", endpoint: "/hooks/orders", attempts: 1, status: "delivered" },
-  { id: "evt_4k82", time: "14:02:17", type: "order.created", endpoint: "/hooks/orders", attempts: 2, status: "retried" },
-  { id: "evt_4k81", time: "14:02:11", type: "user.updated", endpoint: "/hooks/users", attempts: 1, status: "delivered" },
+/** Sample recordings for the demo workspace, newest first. */
+export const recordings: Recording[] = [
+  { file: "thu-0400.wav", place: "Pump room", length: "60 min", matches: 0, status: "listening" },
+  { file: "thu-0300.wav", place: "Pump room", length: "60 min", matches: 2, status: "matched" },
+  { file: "thu-0200.wav", place: "Pump room", length: "60 min", matches: 0, status: "clear" },
+  { file: "thu-0100.wav", place: "Pump room", length: "60 min", matches: 0, status: "clear" },
+  { file: "wed-0100.wav", place: "Pump room", length: "60 min", matches: 1, status: "matched" },
+  { file: "wed-0000.wav", place: "Loading bay", length: "60 min", matches: 0, status: "clear" },
+  { file: "tue-0300.wav", place: "Pump room", length: "60 min", matches: 1, status: "matched" },
 ];

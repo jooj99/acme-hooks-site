@@ -1,17 +1,17 @@
 import type { MDXComponents } from "mdx/types";
 
 const components: MDXComponents = {
-  h2: (props) => <h2 className="mt-12 mb-4 font-serif text-heading" {...props} />,
+  h2: (props) => <h2 className="mt-12 mb-4 text-heading font-light" {...props} />,
   p: (props) => <p className="my-5" {...props} />,
   ul: (props) => <ul className="my-5 list-disc space-y-2 pl-5" {...props} />,
   ol: (props) => <ol className="my-5 list-decimal space-y-2 pl-5" {...props} />,
-  a: (props) => <a className="text-primary underline underline-offset-4" {...props} />,
+  a: (props) => <a className="text-signal underline underline-offset-4" {...props} />,
   strong: (props) => <strong className="font-medium" {...props} />,
   code: (props) => <code className="font-mono text-[0.875em]" {...props} />,
   pre: (props) => (
     <pre
       tabIndex={0}
-      className="my-8 overflow-x-auto border border-ink bg-panel p-5 font-mono text-small"
+      className="my-8 overflow-x-auto bg-panel p-5 font-mono text-small"
       {...props}
     />
   ),

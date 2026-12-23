@@ -1,16 +1,12 @@
 import { site } from "@/content/site";
 
-/** Hook mark and company name. Inherits text color. */
+/** Level-meter W and company name. Inherits text color. */
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2.5 font-serif text-heading">
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0">
-        <path
-          d="M5 2v12a7 7 0 0 0 14 0V9m-5 5 5-5 5 5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-        />
+    <span className="inline-flex items-center gap-2.5 text-heading font-light">
+      <svg viewBox="0 0 23 18" aria-hidden="true" className="h-4.5 w-auto shrink-0">
+        <path d="M0 0h3v18H0zM5 9h3v9H5zM10 4h3v14h-3zM15 9h3v9h-3z" fill="currentColor" />
+        <path d="M20 0h3v18h-3z" className="fill-signal" />
       </svg>
       {site.name}
     </span>

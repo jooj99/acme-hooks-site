@@ -36,12 +36,12 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <article className="border-b border-line">
-        <Frame className="px-gutter py-section">
+        <Frame className="py-section">
           <div className="mx-auto max-w-prose">
-            <Link href="/blog" className="text-small text-primary underline underline-offset-4">
+            <Link href="/blog" className="text-small text-signal underline underline-offset-4">
               All posts
             </Link>
-            <h1 className="mt-6 font-serif text-display text-balance">{post.title}</h1>
+            <h1 className="mt-6 font-light text-title text-balance">{post.title}</h1>
             <time dateTime={post.date} className="mt-6 block font-mono text-label text-muted">
               {formatDate(post.date)}
             </time>

@@ -1,9 +1,9 @@
 export const site = {
-  name: "Acme Hooks",
-  headline: "Never lose a webhook again.",
-  tagline: "Webhook monitoring for developers.",
+  name: "Wako Labs",
+  headline: "Give your agent ears",
+  tagline: "Audio infrastructure for AI agents.",
   description:
-    "Webhook monitoring for developers. Acme Hooks catches failed webhooks, retries them, and alerts your team.",
+    "Audio infrastructure for AI agents. Wako Labs lets the agent you already use search recordings, learn new sounds and listen to every new file.",
 };
 
 export const demoHref = "/#demo";

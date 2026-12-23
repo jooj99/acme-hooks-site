@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      NEXT_PUBLIC_SITE_URL: https://acme-hooks-site.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://wako-labs.vercel.app
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v7

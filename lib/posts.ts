@@ -1,6 +1,6 @@
 import type { MDXContent } from "mdx/types";
-import * as retryPolicy from "@/content/blog/how-to-design-a-retry-policy.mdx";
-import * as failSilently from "@/content/blog/why-webhooks-fail-silently.mdx";
+import * as transcript from "@/content/blog/a-transcript-is-not-a-recording.mdx";
+import * as detector from "@/content/blog/how-to-teach-a-detector-a-new-sound.mdx";
 
 export type PostMetadata = {
   title: string;
@@ -17,14 +17,14 @@ export type Post = PostMetadata & {
 /** All blog posts, newest first. Import a new .mdx file above and list it here. */
 export const posts: Post[] = [
   {
-    slug: "how-to-design-a-retry-policy",
-    ...retryPolicy.metadata,
-    Content: retryPolicy.default,
+    slug: "a-transcript-is-not-a-recording",
+    ...transcript.metadata,
+    Content: transcript.default,
   },
   {
-    slug: "why-webhooks-fail-silently",
-    ...failSilently.metadata,
-    Content: failSilently.default,
+    slug: "how-to-teach-a-detector-a-new-sound",
+    ...detector.metadata,
+    Content: detector.default,
   },
 ].sort((a, b) => b.date.localeCompare(a.date));
 

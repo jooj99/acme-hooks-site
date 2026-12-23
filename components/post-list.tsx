@@ -1,29 +1,23 @@
 import Link from "next/link";
 import { formatDate, posts } from "@/lib/posts";
 
-/** Blog posts, newest first. Set `headingLevel` to fit the surrounding page. */
-export function PostList({ headingLevel: Heading }: { headingLevel: "h2" | "h3" }) {
+/** Blog posts, newest first. */
+export function PostList() {
   return (
-    <ul className="grid md:grid-cols-2">
+    <ul className="border-t border-ink">
       {posts.map((post) => (
-        <li
-          key={post.slug}
-          className="border-b border-line last:border-b-0 md:border-b-0 md:not-last:border-r"
-        >
+        <li key={post.slug} className="border-b border-line">
           <Link
             href={`/blog/${post.slug}`}
-            className="group flex h-full flex-col px-gutter py-stack hover:bg-panel"
+            className="group grid gap-3 py-10 lg:grid-cols-[12rem_1fr_1fr] lg:gap-8"
           >
-            <time dateTime={post.date} className="font-mono text-label text-muted">
+            <time dateTime={post.date} className="font-mono text-label text-muted lg:pt-3">
               {formatDate(post.date)}
             </time>
-            <Heading className="mt-10 max-w-[16ch] font-serif text-title text-balance md:mt-20">
+            <h2 className="max-w-[18ch] text-title font-light text-balance underline-offset-4 group-hover:underline group-hover:decoration-1">
               {post.title}
-            </Heading>
-            <p className="mt-4 mb-8 max-w-prose text-muted">{post.description}</p>
-            <span className="mt-auto text-small text-primary underline-offset-4 group-hover:underline">
-              Read the post <span aria-hidden="true">→</span>
-            </span>
+            </h2>
+            <p className="max-w-prose text-muted lg:pt-2">{post.description}</p>
           </Link>
         </li>
       ))}

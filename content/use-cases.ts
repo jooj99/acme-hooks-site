@@ -1,63 +1,96 @@
+import type { Sound } from "@/lib/spectrogram";
+
 export type UseCase = {
   slug: string;
   name: string;
   title: string;
   description: string;
-  /** Webhooks this kind of team usually depends on. */
-  events: { type: string; ifMissed: string }[];
+  /** Spectrogram shown with this use case. */
+  sound: Sound;
+  /** Requests a team might give its agent. */
+  requests: string[];
   benefits: { title: string; body: string }[];
 };
 
 export const useCases: UseCase[] = [
   {
-    slug: "fintech",
-    name: "Fintech",
-    title: "Every payment event, accounted for.",
+    slug: "machines",
+    name: "Machines",
+    title: "Hear the fault before the shutdown",
     description:
-      "Webhook monitoring for teams that move money, where a missed event means a balance is wrong.",
-    events: [
-      { type: "payment.settled", ifMissed: "The money arrived, but the balance says otherwise." },
-      { type: "payout.failed", ifMissed: "A customer waits for a transfer that is not coming." },
-      { type: "dispute.opened", ifMissed: "The response deadline passes before anyone sees it." },
+      "Put a microphone in the plant room, and let your agent tell you when something starts to sound wrong.",
+    sound: "pump-room",
+    requests: [
+      "What changed in the pump room between Monday and Friday?",
+      "Find every start-up that took longer than ten seconds.",
+      "Tell the maintenance channel when you hear this knock again.",
     ],
     benefits: [
       {
-        title: "A record of every event",
-        body: "Each webhook is stored with its payload, response and timing, so you can answer “did we receive it?” without guessing.",
+        title: "Start with one example",
+        body: "Mark a fault once and ask for others like it. Your agent collects the examples a detector needs.",
       },
       {
-        title: "Replay without duplicates",
-        body: "Replayed events keep their original ID. Your handler can tell a second delivery from a second payment.",
+        title: "Compare any two days",
+        body: "Ask what is new, what is louder and what has stopped. Every answer comes with timestamps to play.",
       },
       {
-        title: "Alerts before reconciliation",
-        body: "Find out about a failing endpoint when it fails, not when the month-end numbers do not match.",
+        title: "Works on old machines",
+        body: "A microphone does not care how old the pump is, or whether it was built with a data port.",
       },
     ],
   },
   {
-    slug: "ecommerce",
-    name: "E-commerce",
-    title: "Orders that make it to the warehouse.",
+    slug: "support-calls",
+    name: "Support calls",
+    title: "Read the call, and hear it too",
     description:
-      "Webhook monitoring for online stores, where a missed event means a paid order that never ships.",
-    events: [
-      { type: "order.created", ifMissed: "The customer has paid, and nobody is packing the box." },
-      { type: "inventory.updated", ifMissed: "You sell the last one twice." },
-      { type: "refund.issued", ifMissed: "The refund went out, and so did the parcel." },
+      "Find the long silences, the interruptions and the third transfer that a transcript leaves out.",
+    sound: "support-call",
+    requests: [
+      "Which calls had more than a minute of hold music?",
+      "Find calls where both people talk at once.",
+      "Show me where callers ask to cancel, and what happened just before.",
     ],
     benefits: [
       {
-        title: "Ready for a busy day",
-        body: "When a sale slows your server down, events are held and retried with backoff instead of being dropped.",
+        title: "More than the words",
+        body: "Pauses, overlaps and hold time are searchable, next to what was said.",
       },
       {
-        title: "One place to look",
-        body: "Store, payment and shipping webhooks show up in the same log, so you can follow one order across all three.",
+        title: "Every call, not a sample",
+        body: "Review all of them against the same questions, then listen to the few that matter.",
       },
       {
-        title: "Replay a bad hour",
-        body: "Select everything that failed during an outage and send it again once the fix is out.",
+        title: "Checkable answers",
+        body: "Each result links to the moment in the call, so a person can listen before anyone acts on it.",
+      },
+    ],
+  },
+  {
+    slug: "field-recording",
+    name: "Field recording",
+    title: "A season of audio, sorted by morning",
+    description:
+      "Turn months of recordings from the field into a list of species, times and places you can check.",
+    sound: "dawn-chorus",
+    requests: [
+      "When does the first bird call each morning at site four?",
+      "Find anything that sounds like a chainsaw.",
+      "Train a detector on these six owl calls and run it on the whole season.",
+    ],
+    benefits: [
+      {
+        title: "Skip the wind",
+        body: "Rain, wind and empty hours are set aside first, so you only review what is left.",
+      },
+      {
+        title: "Your species, your labels",
+        body: "Train on the calls you care about, including the ones no public model has heard of.",
+      },
+      {
+        title: "Nothing to move",
+        body: "Recordings stay in your own storage. We read them there and write back the results.",
       },
     ],
   },
