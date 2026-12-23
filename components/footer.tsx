@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="mx-auto flex w-full max-w-page flex-col gap-8 px-gutter py-block sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="font-serif text-heading">{site.name}</p>
-        <p className="mt-1 text-small text-muted">Webhook monitoring for developers.</p>
+        <p className="mt-1 text-small text-muted">Webhook monitoring for developers who like sleep.</p>
       </div>
       <nav aria-label="Footer" className="flex gap-6">
         {navLinks.map((link) => (
