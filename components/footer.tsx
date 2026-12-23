@@ -36,16 +36,16 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="bg-cobalt text-paper">
+    <footer className="border-t border-petrol-line bg-petrol text-paper">
       <Frame className="grid gap-16 py-section lg:grid-cols-[2fr_5fr]">
         <div>
           <Logo />
-          <p className="mt-3 text-small text-cobalt-soft">{site.tagline}</p>
+          <p className="mt-3 text-small text-petrol-soft">{site.tagline}</p>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {columns.map((column) => (
             <div key={column.title}>
-              <p className="text-small text-cobalt-soft">{column.title}</p>
+              <p className="text-small text-petrol-soft">{column.title}</p>
               <ul className="mt-3">
                 {column.links.map((link) => (
                   <li key={link.href}>

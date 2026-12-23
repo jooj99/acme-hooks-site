@@ -18,7 +18,7 @@ export default function BlogPage() {
         intro="Practical arithmetic for people who bake for a living."
       />
 
-      <Frame className="pt-12 pb-section">
+      <Frame className="py-section">
         <PostList />
       </Frame>
 

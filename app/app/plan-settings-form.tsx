@@ -50,7 +50,7 @@ export function PlanSettingsForm({ settings, channels }: PlanSettingsFormProps) 
         <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </Button>
-        <p role="status" className="mt-4 text-small font-semibold text-cobalt empty:hidden">
+        <p role="status" className="mt-4 text-small font-semibold text-petrol empty:hidden">
           {state.saved && !pending ? "Settings saved." : null}
         </p>
       </div>

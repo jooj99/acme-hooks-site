@@ -19,7 +19,7 @@ export default function UseCasesPage() {
         intro="Three kinds of shop that have to decide today what they will sell tomorrow."
       />
 
-      <Frame className="pt-12 pb-section">
+      <Frame className="py-section">
         <UseCaseList headingLevel="h2" />
       </Frame>
 

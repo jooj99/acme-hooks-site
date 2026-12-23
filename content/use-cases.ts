@@ -1,12 +1,10 @@
-import type { Pastry } from "@/content/products";
-
 export type UseCase = {
   slug: string;
   name: string;
   title: string;
   description: string;
-  /** Pastry drawn with this use case. */
-  pastry: Pastry;
+  /** Sample of what the shop receives. */
+  sheet: { title: string; rows: { label: string; value: string }[] };
   /** Questions the plan settles. */
   questions: string[];
   benefits: { title: string; body: string }[];
@@ -18,7 +16,14 @@ export const useCases: UseCase[] = [
     name: "Bakeries",
     title: "Bake for the day you will have",
     description: "A number for every product, ready before the first batch goes in.",
-    pastry: "sourdough",
+    sheet: {
+      title: "Mix tonight",
+      rows: [
+        { label: "Sourdough", value: "54 loaves" },
+        { label: "Baguettes", value: "62" },
+        { label: "Bagels", value: "66" },
+      ],
+    },
     questions: [
       "How much dough do we mix tonight?",
       "Is it worth a second bake at eleven?",
@@ -44,7 +49,14 @@ export const useCases: UseCase[] = [
     name: "Cafes",
     title: "Order pastries you will sell",
     description: "For cafes that buy in. Get tomorrow’s order right before the supplier’s cutoff.",
-    pastry: "croissant",
+    sheet: {
+      title: "Order before 5 pm",
+      rows: [
+        { label: "Croissants", value: "36" },
+        { label: "Cinnamon rolls", value: "18" },
+        { label: "Cookies", value: "24" },
+      ],
+    },
     questions: [
       "How many croissants do we order for Monday?",
       "Which pastry never survives past ten?",
@@ -70,9 +82,16 @@ export const useCases: UseCase[] = [
     name: "Several shops",
     title: "One oven, every counter",
     description: "Bake once in the central kitchen, and send each shop what it will sell.",
-    pastry: "bagel",
+    sheet: {
+      title: "Bagels, 300 total",
+      rows: [
+        { label: "Station", value: "118" },
+        { label: "Main Street", value: "104" },
+        { label: "Park", value: "78" },
+      ],
+    },
     questions: [
-      "How do we split 300 bagels between four shops?",
+      "How do we split 300 bagels between three shops?",
       "Which shop runs out first on a Sunday?",
       "Can the station shop take what the park shop cannot sell?",
     ],

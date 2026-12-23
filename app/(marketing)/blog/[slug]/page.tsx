@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/cta";
 import { Frame } from "@/components/frame";
-import { PastryIcon } from "@/components/pastry-icon";
 import { PageHeader } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDate, getPost, posts } from "@/lib/posts";
@@ -41,13 +40,12 @@ export default async function PostPage({ params }: PostPageProps) {
         <PageHeader
           title={post.title}
           intro={post.description}
-          art={<PastryIcon pastry={post.pastry} className="size-72" />}
         />
-        <Frame className="pt-12 pb-section">
+        <Frame className="py-16">
           <div className="mx-auto max-w-prose">
             <p className="flex justify-between text-small text-muted">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <Link href="/blog" className="font-semibold text-cobalt underline underline-offset-4">
+              <Link href="/blog" className="font-semibold text-petrol underline underline-offset-4">
                 All posts
               </Link>
             </p>

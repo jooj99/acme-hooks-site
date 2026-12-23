@@ -3,28 +3,27 @@
 /*
  * Design tokens. This is the only place colors, fonts, type sizes, radii and
  * layout spacing are defined. Tailwind's defaults for these are cleared, so only
- * the names below produce utilities (bg-pink, text-muted, py-section, ...).
+ * the names below produce utilities (bg-petrol, text-muted, py-section, ...).
  */
 @theme {
   --color-*: initial;
   --color-paper: #ffffff;
-  --color-pink: #ffc2d6;
-  --color-pink-soft: #ffeaf1;
-  --color-butter: #ffdb5c;
-  --color-cobalt: #2433c4;
-  --color-cobalt-deep: #171f86;
-  --color-cobalt-soft: #cdd2ff;
-  --color-ink: #1c1a45;
-  --color-muted: #55537a;
-  --color-line: #e2deee;
-  --color-error: #b0123c;
-  /* Pastry illustrations only. */
-  --color-crust-light: #f6bd66;
-  --color-crust: #dd8a34;
-  --color-crust-dark: #8c4715;
+  --color-mist: #edf1f2;
+  --color-line: #d3dcde;
+  --color-ink: #11262e;
+  --color-muted: #51656c;
+  --color-petrol: #10343f;
+  --color-petrol-deep: #0a242c;
+  /* Borders and secondary text on a petrol background. */
+  --color-petrol-line: #2f525d;
+  --color-petrol-soft: #b3c7cc;
+  /* The one accent. Marks planned numbers in charts, and key text on petrol. */
+  --color-amber: #e0a03a;
+  /* Everything in a chart that is not the plan. */
+  --color-slate: #8ba0a7;
+  --color-error: #b3261e;
 
   --font-*: initial;
-  --font-display: var(--font-bagel-fat-one), system-ui, sans-serif;
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -37,10 +36,13 @@
   --text-lead--line-height: 1.5;
   --text-heading: 1.5rem;
   --text-heading--line-height: 1.2;
-  --text-title: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
-  --text-title--line-height: 1.05;
-  --text-display: clamp(3rem, 1.6rem + 5.6vw, 6.25rem);
-  --text-display--line-height: 0.95;
+  --text-heading--letter-spacing: -0.015em;
+  --text-title: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.04em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
   --spacing-section: clamp(4rem, 8vw, 7rem);
@@ -50,9 +52,8 @@
   --container-prose: 40rem;
 
   --radius-*: initial;
-  --radius-control: 0.75rem;
-  --radius-card: 1.75rem;
-  --radius-full: 999rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
 
   --shadow-*: initial;
 }
@@ -67,19 +68,19 @@
   }
 
   :focus-visible {
-    @apply outline-3 outline-offset-2 outline-cobalt;
+    @apply outline-3 outline-offset-2 outline-petrol;
   }
 
-  .bg-cobalt :focus-visible {
-    @apply outline-butter;
+  .bg-petrol :focus-visible {
+    @apply outline-amber;
   }
 
   .bg-paper :focus-visible {
-    @apply outline-cobalt;
+    @apply outline-petrol;
   }
 
   ::selection {
-    @apply bg-butter text-ink;
+    @apply bg-amber text-ink;
   }
 
   @media (prefers-reduced-motion: reduce) {

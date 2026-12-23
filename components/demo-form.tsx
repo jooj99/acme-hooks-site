@@ -47,7 +47,7 @@ export function DemoForm() {
   if (status === "success") {
     return (
       <div role="status" className="py-6">
-        <p className="font-display text-title text-cobalt">Request received.</p>
+        <p className="text-title font-medium">Request received.</p>
         <p className="mt-2 text-muted">Thanks. That is one less thing on your list.</p>
       </div>
     );

@@ -1,15 +1,12 @@
 import type { MDXContent } from "mdx/types";
 import * as croissants from "@/content/blog/how-many-croissants-should-you-bake.mdx";
 import * as sellingOut from "@/content/blog/selling-out-hides-your-best-days.mdx";
-import type { Pastry } from "@/content/products";
 
 export type PostMetadata = {
   title: string;
   description: string;
   /** Publication date, YYYY-MM-DD. */
   date: string;
-  /** Pastry drawn next to the post. */
-  pastry: Pastry;
 };
 
 export type Post = PostMetadata & {

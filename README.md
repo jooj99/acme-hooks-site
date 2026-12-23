@@ -32,7 +32,7 @@ app/login/      Demo login. Sets the session cookie.
 app/app/        Dashboard. Redirects to /login without a session.
 app/api/demo/   Demo request endpoint. Validates input, stores nothing.
 components/     Shared components (Header, Footer, Button, Section, CTA)
-                and page visuals (BakePlanner, PlanBreakdown, PastryIcon)
+                and page visuals (BakePlanner, PlanBreakdown, SampleSheet)
 content/        Copy and data: site.ts, pricing.ts, products.ts, use-cases.ts,
                 blog posts
 lib/            Helpers: site URL, metadata, session, posts, bake plan
@@ -46,11 +46,11 @@ lib/            Helpers: site URL, metadata, session, posts, bake plan
 
 ## Design conventions
 
-- Colors, fonts, type sizes, radii and layout spacing are tokens in `app/globals.css`. Use the token utilities (`bg-pink`, `text-muted`, `rounded-card`), not raw values.
-- Large areas of flat color: pink for page tops, butter and cobalt for sections, cobalt for headlines and buttons. The `crust` colors are for food and charts.
-- Bagel Fat One (`font-display`) is for headlines and big numbers. Everything else is Instrument Sans.
-- Rounded cards and pill buttons. No shadows or gradients.
-- Pastries are SVGs in `components/pastry-icon.tsx`. Add new ones there, in the same flat style.
+- Colors, fonts, type sizes, radii and layout spacing are tokens in `app/globals.css`. Use the token utilities (`bg-petrol`, `text-muted`, `rounded-card`), not raw values.
+- Petrol for page tops and dark sections, white and mist for the rest. Amber is the only accent: it marks planned numbers in charts and key text on petrol. Other chart bars are slate.
+- One typeface, Instrument Sans. Large headlines are medium weight in sentence case.
+- Small corner radii (`rounded-control`, `rounded-card`) and 1px borders. No shadows or gradients.
+- No illustrations or decorative icons. Show the product instead: a chart, a table or a `SampleSheet`.
 - Label sample data as such.
 - Start a page with `PageHeader`, use `Section` for the rest, and use `Button` for every button or button-style link.
 - Copy is plain and specific. No invented customers, quotes or usage numbers.

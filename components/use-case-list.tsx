@@ -1,29 +1,21 @@
 import Link from "next/link";
-import { PastryIcon } from "@/components/pastry-icon";
+import { SampleSheet } from "@/components/sample-sheet";
 import { useCases } from "@/content/use-cases";
 
-/** Linked use cases on colored cards. */
+/** Linked use cases, each with a sample of what the shop would get. */
 export function UseCaseList({ headingLevel: Heading }: { headingLevel: "h2" | "h3" }) {
-  const colors = ["bg-pink", "bg-butter", "bg-cobalt-soft"];
-
   return (
-    <ul className="grid gap-4 lg:grid-cols-3">
-      {useCases.map((useCase, index) => (
+    <ul className="grid gap-x-6 gap-y-12 lg:grid-cols-3">
+      {useCases.map((useCase) => (
         <li key={useCase.slug}>
-          <Link
-            href={`/use-cases/${useCase.slug}`}
-            className={`group flex h-full flex-col justify-between gap-10 overflow-hidden rounded-card p-7 ${colors[index % colors.length]}`}
-          >
-            <div>
-              <Heading className="font-display text-title text-cobalt underline-offset-4 group-hover:underline group-hover:decoration-2">
-                {useCase.name}
-              </Heading>
-              <p className="mt-3">{useCase.description}</p>
+          <Link href={`/use-cases/${useCase.slug}`} className="group block">
+            <div className="rounded-card bg-mist p-6 sm:p-8">
+              <SampleSheet sheet={useCase.sheet} />
             </div>
-            <PastryIcon
-              pastry={useCase.pastry}
-              className="-mr-12 -mb-14 size-56 self-end transition-transform duration-300 group-hover:-rotate-12 motion-reduce:transition-none"
-            />
+            <Heading className="mt-6 text-heading font-semibold underline-offset-4 group-hover:underline">
+              {useCase.name} <span aria-hidden="true">→</span>
+            </Heading>
+            <p className="mt-2 max-w-prose text-muted">{useCase.description}</p>
           </Link>
         </li>
       ))}

@@ -21,15 +21,15 @@ const moments = [
   },
 ];
 
-/** A day with the product, in order. For use on a cobalt section. */
+/** A day with the product, in order. For use on a petrol section. */
 export function DayTimeline() {
   return (
     <ol className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {moments.map((moment) => (
-        <li key={moment.time}>
-          <p className="font-display text-title text-butter">{moment.time}</p>
-          <h3 className="mt-4 text-heading font-semibold">{moment.title}</h3>
-          <p className="mt-2 text-cobalt-soft">{moment.body}</p>
+        <li key={moment.time} className="border-t border-petrol-line pt-5">
+          <p className="text-heading font-medium text-amber">{moment.time}</p>
+          <h3 className="mt-6 text-lead font-semibold">{moment.title}</h3>
+          <p className="mt-2 text-petrol-soft">{moment.body}</p>
         </li>
       ))}
     </ol>

@@ -1,6 +1,5 @@
 import { CardGrid } from "@/components/card-grid";
 import { CTA } from "@/components/cta";
-import { PastryIcon } from "@/components/pastry-icon";
 import { PageHeader, Section } from "@/components/section";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -29,10 +28,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        title="We hate throwing out good bread"
-        art={<PastryIcon pastry="baguette" className="size-96" />}
-      />
+      <PageHeader title="We hate throwing out good bread" />
 
       <Section title="Big chains have forecasting teams. Your bakery has a clipboard.">
         <div className="max-w-prose space-y-5 text-lead">

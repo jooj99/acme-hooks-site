@@ -1,7 +1,5 @@
-export type Pastry = "croissant" | "roll" | "sourdough" | "baguette" | "bagel" | "cookie";
-
 export type Product = {
-  id: Pastry;
+  id: string;
   name: string;
   /** Pieces sold on a dry weekday with nothing going on. */
   usual: number;

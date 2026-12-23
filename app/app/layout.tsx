@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <header className="bg-cobalt text-paper">
+      <header className="bg-petrol text-paper">
         <div className="mx-auto flex max-w-page items-center gap-4 px-gutter py-3">
           <Link href="/app">
             <Logo />
           </Link>
-          <span className="hidden text-small text-cobalt-soft sm:inline">
+          <span className="hidden text-small text-petrol-soft sm:inline">
             Demo shop
           </span>
           <form action={logOut} className="ml-auto">
