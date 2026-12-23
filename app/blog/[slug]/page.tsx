@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/cta";
+import { Frame } from "@/components/frame";
 import { pageMetadata } from "@/lib/metadata";
 import { formatDate, getPost, posts } from "@/lib/posts";
 
@@ -35,7 +36,7 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <article className="border-b border-line">
-        <div className="mx-auto max-w-page px-gutter py-section">
+        <Frame className="px-gutter py-section">
           <div className="mx-auto max-w-prose">
             <Link href="/blog" className="text-small text-primary underline underline-offset-4">
               All posts
@@ -44,11 +45,11 @@ export default async function PostPage({ params }: PostPageProps) {
             <time dateTime={post.date} className="mt-6 block font-mono text-label text-muted">
               {formatDate(post.date)}
             </time>
-            <div className="mt-block">
+            <div className="mt-stack">
               <Content />
             </div>
           </div>
-        </div>
+        </Frame>
       </article>
 
       <CTA />

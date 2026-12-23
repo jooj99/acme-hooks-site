@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Frame } from "@/components/frame";
 
 type SectionProps = {
   id?: string;
@@ -8,32 +9,49 @@ type SectionProps = {
   intro?: string;
   /** Use "h1" for the first section on a page. */
   as?: "h1" | "h2";
+  /** Run children edge to edge, for ruled grids. */
+  flush?: boolean;
   children?: ReactNode;
 };
 
-/** Page-width block with a consistent heading, spacing and bottom border. */
+/** Framed page section with a consistent heading, spacing and bottom border. */
 export function Section({
   id,
   label,
   title,
   intro,
   as: Heading = "h2",
+  flush = false,
   children,
 }: SectionProps) {
+  const isPageTitle = Heading === "h1";
+
   return (
-    <section id={id} className="scroll-mt-6 border-b border-line">
-      <div className="mx-auto max-w-page px-gutter py-section">
-        {label && <p className="mb-4 font-mono text-label text-primary">{label}</p>}
-        <Heading
-          className={`max-w-[26ch] font-serif text-balance ${
-            Heading === "h1" ? "text-display" : "text-title"
-          }`}
-        >
-          {title}
-        </Heading>
-        {intro && <p className="mt-5 max-w-prose text-lead text-muted">{intro}</p>}
-        {children && <div className="mt-block">{children}</div>}
-      </div>
+    <section id={id} className="scroll-mt-20 border-b border-line">
+      <Frame>
+        <div className={`px-gutter pt-section ${children ? "pb-stack" : "pb-section"}`}>
+          {label && <p className="mb-5 font-mono text-label text-primary">{label}</p>}
+          <div
+            className={isPageTitle ? "" : "grid gap-5 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16"}
+          >
+            <Heading
+              className={`font-serif text-balance ${
+                isPageTitle ? "max-w-[18ch] text-display" : "max-w-[22ch] text-title"
+              }`}
+            >
+              {title}
+            </Heading>
+            {intro && (
+              <p className={`max-w-prose text-lead text-muted ${isPageTitle ? "mt-7" : ""}`}>
+                {intro}
+              </p>
+            )}
+          </div>
+        </div>
+        {children && (
+          <div className={flush ? "border-t border-line" : "px-gutter pb-section"}>{children}</div>
+        )}
+      </Frame>
     </section>
   );
 }

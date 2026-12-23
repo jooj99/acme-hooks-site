@@ -15,18 +15,22 @@ export default function PricingPage() {
     <>
       <Section
         as="h1"
+        flush
         title="Pay for events, not for outages."
         intro="Plans are based on events per month. Retries are free on all of them."
       >
-        <PlanList />
+        <PlanList headingLevel="h2" />
       </Section>
 
-      <Section title="Questions, answered.">
-        <dl className="grid gap-8 md:grid-cols-3">
+      <Section flush title="Questions, answered.">
+        <dl className="grid md:grid-cols-3">
           {pricingFaq.map((item) => (
-            <div key={item.question} className="border-t border-ink pt-5">
-              <dt className="font-medium">{item.question}</dt>
-              <dd className="mt-3 text-muted">{item.answer}</dd>
+            <div
+              key={item.question}
+              className="border-b border-line px-gutter py-stack last:border-b-0 md:border-b-0 md:not-last:border-r"
+            >
+              <dt className="font-serif text-heading">{item.question}</dt>
+              <dd className="mt-4 text-muted">{item.answer}</dd>
             </div>
           ))}
         </dl>

@@ -28,7 +28,8 @@ The site runs at http://localhost:3000.
 ```text
 app/            Routes, layout, and design tokens (globals.css)
 app/api/demo/   Demo request endpoint. Validates input, stores nothing.
-components/     Shared components: Header, Footer, Button, Section, CTA
+components/     Shared components (Header, Footer, Button, Section, CTA)
+                and page visuals (Console, FeatureGrid, OutageComparison)
 content/        Copy and data: pricing.ts, site.ts, blog posts
 lib/            Helpers: site URL, page metadata, posts, form validation
 ```
@@ -42,6 +43,7 @@ lib/            Helpers: site URL, page metadata, posts, form validation
 - Green is the primary color. Burnt orange (`alert`) is only for alerts, errors and failed events.
 - Serif for headlines, sans-serif for body text, monospace for labels and code.
 - Square corners and 1px borders. No shadows or gradients.
+- The visuals are HTML and CSS with sample data. Label anything that looks like real data.
 - Use `Section` for page sections and `Button` for every button or button-style link.
 - Copy is plain and specific. No invented customers, quotes or usage numbers.
 

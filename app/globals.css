@@ -15,8 +15,13 @@
   --color-line: #d6cfbf;
   --color-primary: #1b4530;
   --color-primary-strong: #12301f;
+  --color-primary-tint: #dde7da;
+  /* Borders and secondary text on a primary or ink background. */
+  --color-inverse-line: #4a6d5a;
+  --color-inverse-muted: #bccdc1;
   /* Alerts and failed events only. */
   --color-alert: #a8410d;
+  --color-alert-tint: #f5e2d5;
 
   --font-*: initial;
   --font-serif: var(--font-newsreader), Georgia, serif;
@@ -34,20 +39,38 @@
   --text-lead--line-height: 1.55;
   --text-heading: 1.5rem;
   --text-heading--line-height: 1.25;
-  --text-title: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
-  --text-title--line-height: 1.12;
-  --text-display: clamp(2.625rem, 1.75rem + 3.7vw, 4.5rem);
-  --text-display--line-height: 1.02;
+  --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.02em;
+  --text-display: clamp(2.875rem, 1.5rem + 5.8vw, 6.25rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.03em;
+  --text-wordmark: clamp(4rem, 17.5vw, 15.5rem);
+  --text-wordmark--line-height: 0.8;
+  --text-wordmark--letter-spacing: -0.05em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --spacing-section: clamp(3.5rem, 8vw, 6rem);
-  --spacing-block: 2.5rem;
+  --spacing-section: clamp(4rem, 9vw, 7.5rem);
+  --spacing-stack: 2.5rem;
 
-  --container-page: 72rem;
+  --container-page: 80rem;
   --container-prose: 42rem;
 
   --radius-*: initial;
   --shadow-*: initial;
+
+  --animate-row-in: row-in 900ms ease-out;
+
+  @keyframes row-in {
+    from {
+      background-color: var(--color-primary-tint);
+      opacity: 0;
+    }
+    40% {
+      background-color: var(--color-primary-tint);
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {

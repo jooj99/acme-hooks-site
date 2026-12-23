@@ -1,4 +1,5 @@
 import { Button } from "@/components/button";
+import { Frame } from "@/components/frame";
 import { demoHref } from "@/content/site";
 
 type CTAProps = {
@@ -12,16 +13,19 @@ export function CTA({
   body = "Request a demo and bring your least reliable endpoint.",
 }: CTAProps) {
   return (
-    <section className="border-b border-line bg-primary text-paper">
-      <div className="mx-auto flex max-w-page flex-col items-start gap-8 px-gutter py-section md:flex-row md:items-end md:justify-between">
+    <section className="bg-primary text-paper">
+      <Frame
+        inverse
+        className="flex flex-col items-start gap-8 px-gutter py-section md:flex-row md:items-end md:justify-between"
+      >
         <div>
-          <h2 className="max-w-[20ch] font-serif text-title text-balance">{title}</h2>
-          <p className="mt-4 max-w-prose text-lead">{body}</p>
+          <h2 className="max-w-[18ch] font-serif text-title text-balance">{title}</h2>
+          <p className="mt-5 max-w-prose text-lead text-inverse-muted">{body}</p>
         </div>
         <Button href={demoHref} variant="inverse" className="shrink-0">
           Request a demo
         </Button>
-      </div>
+      </Frame>
     </section>
   );
 }

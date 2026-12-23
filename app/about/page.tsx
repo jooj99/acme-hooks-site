@@ -1,3 +1,4 @@
+import { CardGrid } from "@/components/card-grid";
 import { CTA } from "@/components/cta";
 import { Section } from "@/components/section";
 import { pageMetadata } from "@/lib/metadata";
@@ -45,15 +46,8 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section title="How we decide what to build.">
-        <ul className="grid gap-8 md:grid-cols-3">
-          {principles.map((principle) => (
-            <li key={principle.title} className="border-t border-ink pt-5">
-              <h3 className="font-serif text-heading">{principle.title}</h3>
-              <p className="mt-3 text-muted">{principle.body}</p>
-            </li>
-          ))}
-        </ul>
+      <Section flush title="How we decide what to build.">
+        <CardGrid items={principles} />
       </Section>
 
       <CTA />

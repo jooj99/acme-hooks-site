@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Button } from "@/components/button";
-import { demoHref, navLinks, site } from "@/content/site";
+import { Logo } from "@/components/logo";
+import { demoHref, navLinks } from "@/content/site";
 
 export function Header() {
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-8 px-gutter">
-        <Link href="/" className="py-4 font-serif text-heading">
-          {site.name}
+    <header className="z-10 border-b border-line bg-paper sm:sticky sm:top-0">
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-4 px-gutter sm:gap-x-8">
+        <Link href="/" className="py-4">
+          <Logo />
         </Link>
         <Button href={demoHref} className="ml-auto sm:order-last sm:ml-0">
           Request a demo

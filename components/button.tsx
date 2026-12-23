@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 const base =
-  "inline-flex items-center justify-center border px-5 py-2.5 text-small font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center border px-5 py-3 text-small font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants = {
   primary:
