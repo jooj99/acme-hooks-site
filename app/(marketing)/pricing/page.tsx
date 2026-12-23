@@ -18,7 +18,7 @@ export default function PricingPage() {
     <>
       <PageHeader
         title="Priced by the shop"
-        intro="Monthly, with no contract and no charge per pastry."
+        intro="Monthly, with no contract and no charge per request."
       />
 
       <Frame className="pt-section">

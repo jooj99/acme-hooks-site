@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Frame } from "@/components/frame";
 import { Logo } from "@/components/logo";
-import { demoHref, loginHref, site } from "@/content/site";
+import { demoHref, docsHref, loginHref, site } from "@/content/site";
 import { useCases } from "@/content/use-cases";
 import { posts } from "@/lib/posts";
 
@@ -9,6 +9,7 @@ const columns = [
   {
     title: "Product",
     links: [
+      { label: "Docs", href: docsHref },
       { label: "Pricing", href: "/pricing" },
       { label: "Request a demo", href: demoHref },
       { label: "Log in", href: loginHref },

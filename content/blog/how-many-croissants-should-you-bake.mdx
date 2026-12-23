@@ -22,7 +22,7 @@ cost of too few / (cost of too few + cost of too many)
 3 / (3 + 1) = 75%
 ```
 
-Bake enough to cover demand on 75% of days. On the other 25%, you will run out, and that is fine.
+Bake enough to cover demand on 75% of days. On the other 25%, you will run out, and that is fine. Statisticians call this the newsvendor problem, after someone deciding how many papers to buy each morning.
 
 ## Try it with real Saturdays
 
@@ -33,6 +33,18 @@ Here is what a shop could have sold on eight Saturdays, from lowest to highest:
 ```
 
 The average is about 100. To cover 75% of these days, count six of the eight from the left: 104. That is your number.
+
+In code, it is a few lines:
+
+```ts
+function howManyToBake(demand: number[], price: number, cost: number) {
+  const share = (price - cost) / price;
+  const sorted = [...demand].sort((a, b) => a - b);
+  return sorted[Math.max(Math.ceil(share * sorted.length), 1) - 1];
+}
+
+howManyToBake([84, 125, 96, 101, 90, 112, 92, 104], 4, 1); // 104
+```
 
 Four croissants may not sound like much. It is four croissants every Saturday, for every product you sell.
 

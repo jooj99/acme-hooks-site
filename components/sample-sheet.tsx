@@ -12,7 +12,7 @@ export function SampleSheet({ sheet, className = "" }: SampleSheetProps) {
         {sheet.rows.map((row) => (
           <div key={row.label} className="flex justify-between gap-4 border-t border-line py-2.5">
             <dt>{row.label}</dt>
-            <dd className="font-semibold tabular-nums">{row.value}</dd>
+            <dd className="font-mono">{row.value}</dd>
           </div>
         ))}
       </dl>

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Blog",
-  description: "Practical arithmetic for people who bake for a living.",
+  description: "Practical math for people who sell things that go stale.",
   path: "/blog",
 });
 
@@ -14,8 +14,8 @@ export default function BlogPage() {
   return (
     <>
       <PageHeader
-        title="Notes from the counter"
-        intro="Practical arithmetic for people who bake for a living."
+        title="Notes on forecasting"
+        intro="Practical math for people who sell things that go stale."
       />
 
       <Frame className="py-section">

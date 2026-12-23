@@ -40,7 +40,7 @@ export default async function UseCasePage({ params }: UseCasePageProps) {
         aside={<SampleSheet sheet={useCase.sheet} />}
       />
 
-      <Section title="What it settles">
+      <Section title="What it answers">
         <ul className="border-t border-line">
           {useCase.questions.map((question) => (
             <li key={question} className="border-b border-line py-5 text-heading">

@@ -13,54 +13,54 @@ export type Plan = {
 /** Single source of truth for plan names, prices and limits. */
 export const plans: Plan[] = [
   {
-    id: "corner",
-    name: "Corner",
+    id: "build",
+    name: "Build",
     price: 0,
     shops: 1,
-    description: "Try it on the products you argue about most.",
-    features: ["5 products", "A daily bake sheet", "Weather and holidays"],
+    description: "Connect one shop and see whether the numbers hold up.",
+    features: ["Forecasts for 10 products", "Backtest on your history", "API and dashboard"],
   },
   {
-    id: "shop",
-    name: "Shop",
-    price: 49,
-    shops: 1,
-    description: "The whole counter, planned every evening.",
+    id: "run",
+    name: "Run",
+    price: 99,
+    shops: 5,
+    description: "Everything you need to plan from it every day.",
     features: [
       "Every product you sell",
-      "Second-bake alerts by text",
-      "Local events",
-      "Ingredient totals for the week",
+      "Signed webhooks",
+      "Sell-out alerts during the day",
+      "Your own events and overrides",
     ],
     featured: true,
   },
   {
-    id: "group",
-    name: "Group",
-    price: 179,
-    shops: 6,
-    description: "One kitchen baking for several counters.",
+    id: "platform",
+    name: "Platform",
+    price: 499,
+    shops: 100,
+    description: "Put forecasts inside the software you sell.",
     features: [
-      "Everything in Shop",
-      "A packing list per shop",
-      "Moves between shops",
-      "Separate logins for staff",
+      "Everything in Run",
+      "One API key per customer",
+      "Bulk history imports",
+      "Usage reports by shop",
     ],
   },
 ];
 
 export const pricingFaq = [
   {
-    title: "Do I need a new register?",
-    body: "No. We read daily sales from the one you have. If it can export a spreadsheet, that is enough.",
+    title: "Do you charge per request?",
+    body: "No. You pay for shops, so read a forecast as often as you like within the rate limit.",
   },
   {
     title: "How much history do you need?",
-    body: "About eight weeks to start. Two years is better, because then we have seen your holidays.",
+    body: "Eight weeks is enough to start. With two years, the model has seen your holidays too.",
   },
   {
-    title: "What if the plan is wrong?",
-    body: "Change it. You know things we do not, and the next plan learns from what you baked and what was left.",
+    title: "What if we are not developers?",
+    body: "Use the dashboard. Upload a spreadsheet of sales, and tomorrow’s plan arrives by email.",
   },
 ];
 

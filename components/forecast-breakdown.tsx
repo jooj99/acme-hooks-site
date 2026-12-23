@@ -1,31 +1,27 @@
 import { products } from "@/content/products";
-import { explainPlan, formatChange, planBake } from "@/lib/bake-plan";
+import { type Conditions, factorLabels, formatChange, getForecast } from "@/lib/forecast";
 
-const [croissants] = products;
-const conditions = { saturday: true, rain: true, market: true };
+const [croissant] = products;
+const conditions: Conditions = { day: "saturday", weather: "rain", event: "street_market" };
 
-/** One planned number as a waterfall: the usual day, then each reason to change it. */
-export function PlanBreakdown() {
-  const steps = explainPlan(croissants, conditions);
-  const total = planBake(croissants, conditions);
+/** One forecast as a waterfall: the usual day, then each reason to change it. */
+export function ForecastBreakdown() {
+  const { forecast, reasons } = getForecast(croissant, conditions);
 
-  const ends = steps.map((_, index) =>
-    steps.slice(0, index + 1).reduce((sum, step) => sum + step.change, 0),
+  const ends = reasons.map((_, index) =>
+    reasons.slice(0, index + 1).reduce((sum, reason) => sum + reason.change, 0),
   );
   const scaleMax = Math.max(...ends);
 
   const rows = [
-    ...steps.map((step, index) => {
-      const from = index === 0 ? 0 : ends[index - 1];
-      return {
-        label: step.label,
-        value: index === 0 ? String(step.change) : formatChange(step.change),
-        start: Math.min(from, ends[index]),
-        size: Math.abs(step.change),
-        color: "bg-slate",
-      };
-    }),
-    { label: "Croissants to bake", value: String(total), start: 0, size: total, color: "bg-amber" },
+    ...reasons.map(({ factor, change }, index) => ({
+      label: factorLabels[factor],
+      value: index === 0 ? String(change) : formatChange(change),
+      start: Math.min(index === 0 ? 0 : ends[index - 1], ends[index]),
+      size: Math.abs(change),
+      color: "bg-slate",
+    })),
+    { label: "Croissants to bake", value: String(forecast), start: 0, size: forecast, color: "bg-amber" },
   ];
 
   return (
@@ -49,7 +45,7 @@ export function PlanBreakdown() {
                 }}
               />
             </span>
-            <span className="text-right text-heading font-medium tabular-nums">{row.value}</span>
+            <span className="text-right font-mono text-heading">{row.value}</span>
           </li>
         ))}
       </ul>

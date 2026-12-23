@@ -12,10 +12,10 @@
   --color-line: #d3dcde;
   --color-ink: #11262e;
   --color-muted: #51656c;
-  --color-petrol: #10343f;
-  --color-petrol-deep: #0a242c;
+  --color-petrol: #0c262f;
+  --color-petrol-deep: #071b22;
   /* Borders and secondary text on a petrol background. */
-  --color-petrol-line: #2f525d;
+  --color-petrol-line: #2a4853;
   --color-petrol-soft: #b3c7cc;
   /* The one accent. Marks planned numbers in charts, and key text on petrol. */
   --color-amber: #e0a03a;
@@ -25,9 +25,11 @@
 
   --font-*: initial;
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: var(--font-spline-sans-mono), ui-monospace, monospace;
 
   --text-*: initial;
+  --text-code: 0.8125rem;
+  --text-code--line-height: 1.65;
   --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
   --text-body: 1.0625rem;
@@ -52,8 +54,11 @@
   --container-prose: 40rem;
 
   --radius-*: initial;
+  /* Data end of a bar. */
+  --radius-xs: 0.1875rem;
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;
+  --radius-full: 999rem;
 
   --shadow-*: initial;
 }
@@ -71,7 +76,8 @@
     @apply outline-3 outline-offset-2 outline-petrol;
   }
 
-  .bg-petrol :focus-visible {
+  .bg-petrol :focus-visible,
+  .bg-petrol-deep :focus-visible {
     @apply outline-amber;
   }
 

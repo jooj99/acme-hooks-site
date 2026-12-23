@@ -12,39 +12,40 @@ export const metadata = pageMetadata({
 
 const principles = [
   {
-    title: "The baker decides",
-    body: "We suggest a number. You can change it, and we will not ask you to explain yourself.",
+    title: "Beat the obvious guess",
+    body: "Last week’s number is free. A forecast that cannot beat it on your data is not worth paying for.",
   },
   {
     title: "Show the math",
-    body: "A forecast nobody understands gets ignored by Thursday. Every number comes with its reasons.",
+    body: "A number nobody understands gets ignored by Thursday. Every forecast comes with its reasons.",
   },
   {
-    title: "Make it work at 4 am",
-    body: "If it needs a login, a laptop or clean hands, it does not belong in the early shift.",
+    title: "Admit the range",
+    body: "Some days are hard to call. We return a wide range on those, and do not hide it behind one number.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="We hate throwing out good bread" />
+      <PageHeader title="Fresh food deserves better math" />
 
-      <Section title="Big chains have forecasting teams. Your bakery has a clipboard.">
+      <Section title="Most forecasting assumes you can sell it next week">
         <div className="max-w-prose space-y-5 text-lead">
           <p>
-            Every evening, someone in a small bakery decides how much to make tomorrow. They do it
-            tired, from memory, and usually well. But rain, holidays and a street closed for a
-            market are a lot to keep in one head.
+            Forecasting tools grew up around warehouses. If you order too many boxes of screws, they
+            wait on a shelf. A croissant does not, so the same mistake costs more, and it costs it
+            every single day.
           </p>
           <p>
-            Large chains solved this years ago, with software that is priced for large chains.{" "}
-            {site.name} is a small team building the same thing for shops with one oven and a line out the door.
+            {site.name} is a small team working on that one problem: short shelf lives, small
+            numbers and a decision that has to be made before tomorrow morning. We make it an API,
+            so it can sit inside the tools a shop already uses.
           </p>
         </div>
       </Section>
 
-      <Section title="How we decide what to build">
+      <Section tone="mist" title="How we decide what to build">
         <CardGrid items={principles} />
       </Section>
 

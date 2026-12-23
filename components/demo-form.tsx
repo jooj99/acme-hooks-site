@@ -10,8 +10,8 @@ type Status = "idle" | "sending" | "success" | "error";
 const labels: Record<DemoField, string> = {
   name: "Name",
   email: "Email",
-  company: "Shop name",
-  message: "What do you bake? (optional)",
+  company: "Company",
+  message: "What do you sell? (optional)",
 };
 
 export function DemoForm() {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Spline_Sans_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
@@ -10,6 +10,11 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+const splineSansMono = Spline_Sans_Mono({
+  subsets: ["latin"],
+  variable: "--font-spline-sans-mono",
+});
+
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: { default: site.name, template: `%s | ${site.name}` },
@@ -18,7 +23,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={instrumentSans.variable}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${instrumentSans.variable} ${splineSansMono.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

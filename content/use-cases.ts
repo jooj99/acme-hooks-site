@@ -3,9 +3,9 @@ export type UseCase = {
   name: string;
   title: string;
   description: string;
-  /** Sample of what the shop receives. */
+  /** Sample of what the team receives. */
   sheet: { title: string; rows: { label: string; value: string }[] };
-  /** Questions the plan settles. */
+  /** Questions the forecast answers. */
   questions: string[];
   benefits: { title: string; body: string }[];
 };
@@ -19,7 +19,7 @@ export const useCases: UseCase[] = [
     sheet: {
       title: "Mix tonight",
       rows: [
-        { label: "Sourdough", value: "54 loaves" },
+        { label: "Sourdough", value: "54" },
         { label: "Baguettes", value: "62" },
         { label: "Bagels", value: "66" },
       ],
@@ -32,11 +32,11 @@ export const useCases: UseCase[] = [
     benefits: [
       {
         title: "Dough decided early",
-        body: "Sourdough starts the day before, so its number comes the day before too.",
+        body: "Sourdough starts the day before, so its forecast looks two days ahead.",
       },
       {
-        title: "A second bake on purpose",
-        body: "A text arrives while the oven is still warm, not when the shelf is already empty.",
+        title: "Sell-outs caught in time",
+        body: "When something sells faster than its range, you get an alert while the oven is still warm.",
       },
       {
         title: "One sheet on the wall",
@@ -45,43 +45,10 @@ export const useCases: UseCase[] = [
     ],
   },
   {
-    slug: "cafes",
-    name: "Cafes",
-    title: "Order pastries you will sell",
-    description: "For cafes that buy in. Get tomorrow’s order right before the supplier’s cutoff.",
-    sheet: {
-      title: "Order before 5 pm",
-      rows: [
-        { label: "Croissants", value: "36" },
-        { label: "Cinnamon rolls", value: "18" },
-        { label: "Cookies", value: "24" },
-      ],
-    },
-    questions: [
-      "How many croissants do we order for Monday?",
-      "Which pastry never survives past ten?",
-      "Do we need extra for the school break?",
-    ],
-    benefits: [
-      {
-        title: "Ready before the cutoff",
-        body: "Tell us when your supplier stops taking orders. The plan is done an hour before.",
-      },
-      {
-        title: "Less in the trash",
-        body: "Pastries you buy in cost more than ones you bake, so the plan leans to the careful side.",
-      },
-      {
-        title: "Orders written for you",
-        body: "Copy the finished list into an email, or let us send it to your supplier.",
-      },
-    ],
-  },
-  {
     slug: "several-shops",
     name: "Several shops",
-    title: "One oven, every counter",
-    description: "Bake once in the central kitchen, and send each shop what it will sell.",
+    title: "One kitchen, every counter",
+    description: "Make it once in a central kitchen, and send each shop what it will sell.",
     sheet: {
       title: "Bagels, 300 total",
       rows: [
@@ -97,16 +64,49 @@ export const useCases: UseCase[] = [
     ],
     benefits: [
       {
-        title: "A plan for each counter",
-        body: "The shop by the station and the shop by the park have different mornings, and different numbers.",
+        title: "A model for each counter",
+        body: "The station and the park have different mornings, so they get different models.",
       },
       {
-        title: "Packing lists for the van",
-        body: "Each shop gets its own list, sorted in the order the van makes its stops.",
+        title: "Totals that add up",
+        body: "Shop forecasts always sum to the kitchen forecast, so the van leaves with the right load.",
       },
       {
-        title: "Move it, don’t toss it",
-        body: "When one shop is slow and another is busy, we suggest what to move and when.",
+        title: "New shops from day one",
+        body: "A new shop starts from the ones most like it, then moves to its own sales as they arrive.",
+      },
+    ],
+  },
+  {
+    slug: "point-of-sale",
+    name: "Point-of-sale software",
+    title: "Add forecasting to your product",
+    description: "You already have the sales. Show your customers what to do with them.",
+    sheet: {
+      title: "forecast.ready, today",
+      rows: [
+        { label: "shop_0118", value: "200 OK" },
+        { label: "shop_0119", value: "200 OK" },
+        { label: "shop_0120", value: "200 OK" },
+      ],
+    },
+    questions: [
+      "Which customers have enough history to start?",
+      "How do we show a range without confusing people?",
+      "Can each customer’s data stay separate?",
+    ],
+    benefits: [
+      {
+        title: "Two calls to integrate",
+        body: "Send sales with one and read forecasts with the other. The rest is optional.",
+      },
+      {
+        title: "Reasons you can display",
+        body: "Every forecast lists what moved it, in short codes you can translate and style yourself.",
+      },
+      {
+        title: "Kept apart",
+        body: "Each customer has its own key and its own models. Nothing is trained across accounts.",
       },
     ],
   },

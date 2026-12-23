@@ -1,19 +1,21 @@
 import { PlanSettingsForm } from "@/app/app/plan-settings-form";
 import { Frame } from "@/components/frame";
 import { products } from "@/content/products";
-import { planBake } from "@/lib/bake-plan";
+import { type Conditions, getForecast, getForecastPath } from "@/lib/forecast";
 import { getPlanSettings, sheetChannels } from "@/lib/plan-settings";
 import { requireSession } from "@/lib/session";
 
-const conditions = { saturday: true, rain: true, market: true };
+const conditions: Conditions = { day: "saturday", weather: "rain", event: "street_market" };
+const endpoint = getForecastPath(conditions);
 
 export default async function DashboardPage() {
   await requireSession();
   const settings = await getPlanSettings();
 
   const plan = products.map((product) => {
-    const forecast = planBake(product, conditions);
-    return { ...product, forecast, bake: Math.ceil((forecast * (100 + Number(settings.extra))) / 100) };
+    const { forecast, range } = getForecast(product, conditions);
+    const bake = Math.ceil((forecast * (100 + Number(settings.extra))) / 100);
+    return { ...product, forecast, range, bake };
   });
   const total = plan.reduce((sum, { bake }) => sum + bake, 0);
 
@@ -21,7 +23,7 @@ export default async function DashboardPage() {
     <Frame className="py-stack">
       <h1 className="text-title font-medium">Saturday’s bake</h1>
       <p className="mt-3 text-muted">
-        Rain is forecast, and there is a street market outside. Sample data for a made-up shop.
+        Rain is forecast, and there is a street market outside. Sample data.
       </p>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_24rem]">
@@ -33,7 +35,7 @@ export default async function DashboardPage() {
                   Product
                 </th>
                 <th scope="col" className="hidden pb-3 text-right font-normal sm:table-cell">
-                  Usual weekday
+                  Likely range
                 </th>
                 <th scope="col" className="pb-3 text-right font-normal">
                   Forecast
@@ -49,11 +51,11 @@ export default async function DashboardPage() {
                   <th scope="row" className="py-4 font-medium">
                     {product.name}
                   </th>
-                  <td className="hidden py-3 text-right text-muted sm:table-cell">
-                    {product.usual}
+                  <td className="hidden py-3 text-right font-mono text-small text-muted sm:table-cell">
+                    {product.range.low}–{product.range.high}
                   </td>
-                  <td className="py-3 text-right text-muted">{product.forecast}</td>
-                  <td className="py-3 pl-4 text-right text-heading font-semibold">
+                  <td className="py-3 text-right font-mono text-small text-muted">{product.forecast}</td>
+                  <td className="py-3 pl-4 text-right font-mono text-lead font-medium">
                     {product.bake}
                   </td>
                 </tr>
@@ -66,12 +68,18 @@ export default async function DashboardPage() {
                 </th>
                 <td className="hidden sm:table-cell" />
                 <td />
-                <td className="pt-4 pl-4 text-right text-heading font-semibold">
+                <td className="pt-4 pl-4 text-right font-mono text-lead font-medium">
                   {total}
                 </td>
               </tr>
             </tfoot>
           </table>
+          <p className="mt-6 border-t border-line pt-4 text-small text-muted">
+            Same numbers from the API:{" "}
+            <a href={endpoint} className="font-mono text-code text-petrol underline underline-offset-4 wrap-anywhere">
+              {endpoint}
+            </a>
+          </p>
         </section>
 
         <section className="rounded-card border border-line bg-mist p-5 sm:p-8">
