@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "Why webhooks fail silently",
+  description:
+    "A failed API call throws an error in your code. A failed webhook throws one in somebody else’s.",
+  date: "2026-11-18",
+};
+
+When your code calls an API and the call fails, you find out. There is an exception, a stack trace, and usually a line in your error tracker.
+
+When a webhook fails, the caller is your provider. The error is in their logs, the retry is on their schedule, and the event that never arrived leaves no trace on your side. You cannot search your logs for a request you did not get.
+
+Here are the usual ways it happens.
+
+## You returned 200 too early
+
+This is the most common one, and the provider is not at fault. The handler acknowledges the request, then does the work:
+
+```ts
+export async function POST(request: Request) {
+  const event = await request.json();
+  void processEvent(event); // rejects later, unobserved
+  return new Response(null, { status: 200 });
+}
+```
+
+If `processEvent` fails, the provider has already recorded a success. It will not retry, because as far as it knows there is nothing to retry.
+
+Responding quickly is still right. Just save the event somewhere durable first, then return 200, then process it.
+
+## The endpoint moved
+
+A route was renamed, or a new redirect sends `http` to `https`, or `www` to the bare domain. Browsers follow redirects. Many webhook senders do not, and count a 301 as a failure.
+
+Nothing in your app looks broken, because your app is not being asked to do anything.
+
+## The signing secret changed
+
+Someone rotated a secret in the provider’s dashboard and missed one environment. Every request now fails signature verification and gets a 401. That is the correct response, and also a complete outage.
+
+Rejected signatures deserve their own alert. One is noise. A hundred in a row is a deploy that went wrong.
+
+## The provider gave up
+
+Retry policies vary widely. Some providers retry for days, some try a few times over an hour, and some do not retry at all. Several will disable an endpoint that keeps failing and send an email about it, often to whoever created the account.
+
+Check three things for each provider you depend on: how long it retries, whether it disables endpoints, and who gets the email.
+
+## How to make it loud
+
+You do not need much to catch most of this:
+
+- **Store events before processing them.** A failure then leaves a row you can look at and replay.
+- **Alert on silence.** If a provider normally sends events every hour and has sent none since this morning, that is worth a message.
+- **Reconcile.** Once a day, compare your records with the provider’s API. It is dull, and it catches what everything else missed.
+- **Track failures per endpoint.** An overall success rate hides one endpoint that is failing every time.
+
+The common thread is that you cannot rely on the sender to tell you. Decide what normal looks like on your side, and make some noise when it stops.

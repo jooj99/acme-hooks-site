@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. This is the only place colors, fonts, type sizes and layout
+ * spacing are defined. Tailwind's default colors, type sizes, radii and shadows
+ * are cleared, so only the names below produce utilities (bg-paper, text-muted,
+ * py-section, ...).
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #faf7f0;
+  --color-panel: #f3eee3;
+  --color-ink: #1a1916;
+  --color-muted: #5c5950;
+  --color-line: #d6cfbf;
+  --color-primary: #1b4530;
+  --color-primary-strong: #12301f;
+  /* Alerts and failed events only. */
+  --color-alert: #a8410d;
+
+  --font-*: initial;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.25;
+  --text-title: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
+  --text-title--line-height: 1.12;
+  --text-display: clamp(2.625rem, 1.75rem + 3.7vw, 4.5rem);
+  --text-display--line-height: 1.02;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --spacing-section: clamp(3.5rem, 8vw, 6rem);
+  --spacing-block: 2.5rem;
+
+  --container-page: 72rem;
+  --container-prose: 42rem;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-body text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  ::selection {
+    @apply bg-primary text-paper;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

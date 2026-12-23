@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { Button } from "@/components/button";
+import { demoHref, navLinks, site } from "@/content/site";
+
+export function Header() {
+  return (
+    <header className="border-b border-line">
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-8 px-gutter">
+        <Link href="/" className="py-4 font-serif text-heading">
+          {site.name}
+        </Link>
+        <Button href={demoHref} className="ml-auto sm:order-last sm:ml-0">
+          Request a demo
+        </Button>
+        <nav
+          aria-label="Main"
+          className="flex basis-full gap-6 border-t border-line sm:ml-auto sm:basis-auto sm:border-t-0"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="py-3 text-small underline-offset-4 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
