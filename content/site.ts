@@ -7,8 +7,10 @@ export const site = {
 };
 
 export const demoHref = "/#demo";
+export const loginHref = "/login";
 
 export const navLinks = [
+  { label: "Use cases", href: "/use-cases" },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },

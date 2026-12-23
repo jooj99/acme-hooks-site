@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-type EventStatus = "delivered" | "failed" | "retried";
+import { type EventStatus, StatusBadge } from "@/components/status-badge";
 
 type SampleEvent = {
   /** Seconds after the start of each loop. */
@@ -29,12 +28,6 @@ const sampleEvents: SampleEvent[] = [
   { offset: 48, type: "order.shipped", endpoint: "/hooks/orders", response: "200", status: "delivered" },
   { offset: 55, type: "user.created", endpoint: "/hooks/users", response: "200", status: "delivered" },
 ];
-
-const statusStyles: Record<EventStatus, string> = {
-  delivered: "border-line text-muted",
-  failed: "border-alert bg-alert-tint text-alert",
-  retried: "border-primary bg-primary-tint text-primary",
-};
 
 function getEvent(index: number) {
   const event = sampleEvents[index % sampleEvents.length];
@@ -106,9 +99,7 @@ export function EventLog() {
                 {event.response}
               </td>
               <td className="w-px py-2.5 pr-4 pl-2 align-top">
-                <span className={`block border px-2 text-center ${statusStyles[event.status]}`}>
-                  {event.status}
-                </span>
+                <StatusBadge status={event.status} />
               </td>
             </tr>
           ))}

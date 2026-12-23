@@ -2,12 +2,10 @@
 
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/button";
+import { controlProps, Field } from "@/components/field";
 import { type DemoErrors, type DemoField, type DemoResponse, demoFields } from "@/lib/demo-request";
 
 type Status = "idle" | "sending" | "success" | "error";
-
-const inputClasses =
-  "mt-2 block w-full border border-ink bg-paper px-3 py-2.5 text-body aria-invalid:border-alert";
 
 const labels: Record<DemoField, string> = {
   name: "Name",
@@ -55,26 +53,16 @@ export function DemoForm() {
     );
   }
 
-  const fieldProps = (field: DemoField) => ({
-    id: `demo-${field}`,
-    name: field,
-    className: inputClasses,
-    "aria-invalid": errors[field] ? true : undefined,
-    "aria-describedby": errors[field] ? `demo-${field}-error` : undefined,
+  const field = (name: DemoField) => ({
+    id: `demo-${name}`,
+    label: labels[name],
+    error: errors[name],
   });
 
-  const label = (field: DemoField) => (
-    <label htmlFor={`demo-${field}`} className="text-small font-medium">
-      {labels[field]}
-    </label>
-  );
-
-  const error = (field: DemoField) =>
-    errors[field] && (
-      <p id={`demo-${field}-error`} className="mt-2 text-small text-alert">
-        {errors[field]}
-      </p>
-    );
+  const control = (name: DemoField) => ({
+    ...controlProps(`demo-${name}`, errors[name]),
+    name,
+  });
 
   return (
     <form
@@ -84,26 +72,18 @@ export function DemoForm() {
       noValidate
       className="grid gap-6 sm:grid-cols-2"
     >
-      <div>
-        {label("name")}
-        <input {...fieldProps("name")} type="text" autoComplete="name" required />
-        {error("name")}
-      </div>
-      <div>
-        {label("company")}
-        <input {...fieldProps("company")} type="text" autoComplete="organization" required />
-        {error("company")}
-      </div>
-      <div className="sm:col-span-2">
-        {label("email")}
-        <input {...fieldProps("email")} type="email" autoComplete="email" required />
-        {error("email")}
-      </div>
-      <div className="sm:col-span-2">
-        {label("message")}
-        <textarea {...fieldProps("message")} rows={4} />
-        {error("message")}
-      </div>
+      <Field {...field("name")}>
+        <input {...control("name")} type="text" autoComplete="name" required />
+      </Field>
+      <Field {...field("company")}>
+        <input {...control("company")} type="text" autoComplete="organization" required />
+      </Field>
+      <Field {...field("email")} className="sm:col-span-2">
+        <input {...control("email")} type="email" autoComplete="email" required />
+      </Field>
+      <Field {...field("message")} className="sm:col-span-2">
+        <textarea {...control("message")} rows={4} />
+      </Field>
       <div className="sm:col-span-2">
         <Button type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Request a demo"}

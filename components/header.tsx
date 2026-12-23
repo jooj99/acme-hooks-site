@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/button";
 import { Logo } from "@/components/logo";
-import { demoHref, navLinks } from "@/content/site";
+import { demoHref, loginHref, navLinks } from "@/content/site";
 
 export function Header() {
   return (
@@ -15,9 +15,9 @@ export function Header() {
         </Button>
         <nav
           aria-label="Main"
-          className="flex basis-full gap-6 border-t border-line sm:ml-auto sm:basis-auto sm:border-t-0"
+          className="flex basis-full flex-wrap gap-x-5 sm:gap-x-6 border-t border-line sm:ml-auto sm:basis-auto sm:border-t-0"
         >
-          {navLinks.map((link) => (
+          {[...navLinks, { label: "Log in", href: loginHref }].map((link) => (
             <Link
               key={link.href}
               href={link.href}
